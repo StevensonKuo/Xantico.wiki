@@ -14,7 +14,7 @@ This name is owned by a Mayan fire god. Btw it looks cool. I decide use it to na
 * note: My code built with Boostrap 3.3.7 standards.
 
 ## Start a Bootstrap Palette:
-Once your can access my model, let's start our drawing! The first thing you need to do is initialize a Bootstrap Palette.
+Once your can access my model, you can start your drawing! The first thing you need to do is initialize a Bootstrap Palette.
 
 `$btPalette = new Bootstrap();`
 
