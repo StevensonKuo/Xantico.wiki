@@ -48,29 +48,24 @@ Give some text to the jumbotron:
 
 That's all, Latest part you need a container to put your jumbotron in:
 
-`        $container = new Typography("div:container", null, array("role"=> "main"));
-        $container->setInnerElements(array ($jumbotron)) 
+`       $container = new Typography("div:container", null, array("role"=> "main"));
+        $container->setInnerElements(array ($jumbotron)); 
 `
 
 you can finish it and render the HTML code to see your results.
 
-`        $btPalette->setBodyContents(array($container));
+`       $btPalette->setBodyContents(array($container));
         $btPalette->render(true);
 `
 
-Now switch to your browser and key in the URL you can access your code. To see what does happen. There are bunch of beautiful, disciplined Bootstrap html code generated on your web page. my project would keep this rhythm to boost more useful Bootstrap code, even more theme you can use on your work. 
-Wish you enjoy it!
+Now switch to your browser and key in the URL you can access your code. To see what does happen. There are bunch of beautiful, disciplined Bootstrap html code generated on your web page. This project would keep this rhythm to create more useful Bootstrap class, even more Bootstrap themes you can use on your work directly. 
+
+Wish you like it!
 
 # Documents:
-
 ## Grid System
 I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
 
 ## Components
 This is what the coolest part.
-
-
-
-
-
 
