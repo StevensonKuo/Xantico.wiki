@@ -137,7 +137,7 @@ Initialize a Alert model:
 
 `$alert = new Alert();`
 
-Give it theme:
+Give it scene:
 
 `$alert->setColorSet("success");`
 
@@ -154,7 +154,7 @@ To be with a close button on right-top corner:
 `$alert->withCloseButton();`
 
 ### Badges:
-Initalize a Badge model, with text you show on it:
+Initalize a Badge model, with text you show by it:
 
 `$badge = new Badge("42");`
 
@@ -168,7 +168,7 @@ To initialize a breadcrumb navigation bar is easy:
 
 `$bc = new Breadcrumb();`
 
-Breadcrumb absolutely need crumbs... I mean, paths. set them by SetItems:
+Breadcrumb absolutely need crumbs... I mean, paths. set them by setItems:
 
 `$bc->setItems (array ("text" => "Home"), array ("text" => "Library"), array ("text" => "Data", "url" => "#"));`
 
@@ -185,3 +185,84 @@ Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in a
 `$bc->setActiveIndex(2); // remember all index start from zero (0)`
 
 I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
+
+### Button
+Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
+
+`$btn = new Button();`
+
+Nothing different. Most time we specify a color scene to Bootstrap component by the same way:
+
+`$btn->setColorSet('success');`
+
+And there are 4 sizes for buttons:
+
+`$btn->setSize(5); // 5 == btn-lg, whatever 1 is not used by Bootstrap. some personal Bootstrap themes use it.`
+
+There also online or block style for buttons. Use them by this way:
+
+`$btn->setIsOutline();`
+`$btn->setIsBlock();`
+
+They could be exist at same time (A outline, block button, with success color scene). Use setIsDisabled to make button unable to be clicked. and Use setUrl to transfer to an Url after you click it.
+
+`$btn->setUrl("http://github.com");`
+
+Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.
+
+### Carousel
+Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
+
+`$caro = new Carousel();`
+
+`        $caro->setItems(array (
+            new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
+            new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
+            new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
+        ));`
+
+Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
+
+Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.
+
+Carousel model is with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
+
+`$caro->setWithIndicator(false);`
+`$caro->setWithControl(false);`
+
+### Dropdown menu
+I have to say dropdown model is one most weird model of Xantico. It got two parts of it: button part and menu part. And it doesn't have an outer tag to include them all. That's due to as a button going to call dropdown menu, it has to be set many attributes on it. It seems that the button hard to be apart from the dropdown menu. so in this model, you can decide you could render only button, or menu, or both. 
+
+To initialize a Dropdown menu:
+
+`$dpm = new Dropdown();`
+
+To give it items. again we use Droplet as the "trivial class":
+
+`$dd->setItems(array (
+            array ("text" => "Action", "url" => "#"),
+            new Droplet("Another action", "#"), 
+            new Droplet("Something else here", "#"),
+            new Droplet("", "", false, true),
+            new Droplet("Nav header", "", true),
+            new Droplet("Seperated link", "#") 
+        );)`
+
+There is one Droplet set to be head, and another set to be seperator. check their appereances on browser. 
+
+With a dropup effect:
+
+`$dd->setType("dropup");`
+
+Now if you want to use your own button. Remember that your button have to be instance of HtmlTag (your can give your own menu too): 
+
+`$dd->setButton($yourBtn);`
+
+In final put your dropdown (w/ button and menu) into a div. This will give a "dropdown/up" class to it. You can safely assign your dropdown menu to any place, even a Navbar.
+
+`$ddDiv->setInnerElements($dropdown);`
+
+### Form:
+(Not finish yet. Wait for my good news.)
+
+### Icon
