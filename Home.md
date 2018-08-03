@@ -349,12 +349,12 @@ Icons are another bright feature about Bootstrap. We initialize an Icon model wi
 $icon = new Icon("asterisk");
 ```
 
-However the name must be valid. Bootstrap included Glphyicons font. check the icons here: [Glphyicons](https://getbootstrap.com/docs/3.3/components/#glyphicons).
+However the name must be valid. Bootstrap included Glphyicons font by default. check the icons here: [Glphyicons](https://getbootstrap.com/docs/3.3/components/#glyphicons).
 
 If you want to use another font icon set, you have to includes that font in your personal CSS like font-awesome (fa). Mostly a Bootstrap theme has it's own icon set. to change the icon set, you can do this way:
 
 ```php
-$icon->setIconSet("glyphicon");
+$icon->setIconSet("glyphicon"); // model use this set in default, you don't need to call it if you are using Glyphicons.
 ```
 
 To put a icon inside of button, it's barrier free:
@@ -387,12 +387,12 @@ Future work Image model might be to support gallery and avatar effects that usua
 Indeed Label model re-use Badge functions. You can build a label with Label model or Badge model instead:
 
 ```php
-$lbl = (new Badge("A Label"))->setType("label"); // <-- inside Label constructor, exactly we call a badge model ... lol
-$lbl = new Label("A Label");
+$lbl = (new Badge("A Label"))->setType("label");
+$lbl = new Label("A Label");  // <-- inside Label constructor, exactly I call a badge model ... lol
 ```
 
-However badges are really look the similar to labels. I think it's not a big thing you are confused the both like me.
+However badges are really look similar to labels. I think it's not a big thing you are confused they both like me.
 
-About the size problem of labels, they operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...) on Bootstrap official webpage. So Label model doesn't has setSize (getSize) methods.
+About the size problem of labels, they operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...) on Bootstrap official demo webpage. So Label model doesn't has setSize (getSize) methods.
 
 ### List Group
