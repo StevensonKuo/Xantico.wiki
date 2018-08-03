@@ -11,7 +11,7 @@ This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to 
 
 ## System Requirements
 * I am not very sure, maybe PHP >= 5.3?
-* note: My development environ. is under XAMPP v3.2.2. and using Boostrap 3.3.7 standards.
+* My development environ. is under XAMPP v3.2.2. and using Boostrap 3.3.7 standards.
 
 ## Start a Bootstrap Palette
 Once your can access my model, you can start your drawing! The first thing you need to do is initialize a Bootstrap Palette.
@@ -125,7 +125,7 @@ I have write a clone method in class HtmlTag, in order to make sure all inner el
 * Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned and lost in the cloned model.
 * Remember that function setInnerElement (setItems) will do append thing. Push the same thing into cloned one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
 
-___Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.
+___Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.___
 
 # Documents
 
@@ -227,12 +227,12 @@ $bc->setItems (
 );
 ```
 
-___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. 
+___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. ___
 
 Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in active:
 
 ```php
-$bc->setActiveIndex(2); // remember all index start from zero (0)
+$bc->setActiveIndex(2); // remember a index always starts at zero (0).
 ```
 
 I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
@@ -269,7 +269,7 @@ They could be exist at same time (A outline, block button, with success color sc
 $btn->setUrl("http://github.com");
 ```
 
-___Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.
+___Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.___
 
 ### Carousel
 Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
@@ -288,7 +288,7 @@ $caro->setItems(array (
 
 Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
 
-___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.
+___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.___
 
 Carousel model is with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
 
