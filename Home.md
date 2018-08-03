@@ -74,10 +74,10 @@ My sample code mimics Bootstrap official guide webpage, built the most component
 
 If you like it, check more from the Docs. Have a nice day!
 
-# To know rules of Xantico:
+# To know rules of Xantico
 Once you followed the instructions to build a Jumbotron on your webpage, you might know the most cues about my code. There are still something you have to know:
 
-## Class diagram:
+## Class diagram
 Well, I am so lazy to move my hand to handle a mouse, to start any CAD to show you the Class Diagram of Xantico. There are only few things you have to remember:
 * Class HtmlTag is the root of every models. It can render all Html tags with giving attributes and inner contents.
 * Class Typograph extends HtmlTag. It has most attributes of Bootstrap standards. like color set (success, info, warning etc...).
@@ -87,10 +87,12 @@ Well, I am so lazy to move my hand to handle a mouse, to start any CAD to show y
 
 finished.
 
-## More things you have to know:
+## More things you have to know
 If you want to put html elements and text inside of another html element at the same time (use setInnerElements and setText), Xantico will show text only with high priority. If you want to show both, insert you text as string via setInnerElements and only.
 
-`$anotherHtml->setInnerElements ([$htmltag, "text"])`
+```php
+$anotherHtml->setInnerElements ([$htmltag, "text"])
+```
 
 This is Okay.
 
@@ -98,181 +100,246 @@ All setters of array type attr. are doing append thing. like setCustomClass, set
 
 Single variable, an array or multiple arguments are all acceptable for array setters:
 
-`$htmltag->setInnerElements($inner1);`
-`$htmltag->setInnerElements($inner2); // the secondary elements will be appended.`
+```php
+$htmltag->setInnerElements($inner1);
+$htmltag->setInnerElements($inner2); // the secondary elements will be appended.
 
-`$htmltag->setInnerElements($inner1, $inner2); // these two arguments will be convert into an array automatically.`
+$htmltag->setInnerElements($inner1, $inner2); // these two arguments will be convert into an array automatically.
 
-`$htmltag->setInnerElements([$inner1, $inner2]); // regular usage.`
+$htmltag->setInnerElements([$inner1, $inner2]); // regular usage.
+```
 
 They are the same thing. and the same behaviour to setItems/setAttrs etc... 
 
 Secondary arugments in most models will pass values to class attrbutes (sometimes it is in the 1st position). And the 3rd arguments will pass values to html attributes. This is one way you can quick setup a model.
 
-`$icon = new HtmlTag("span", array ("text" => "&times;"), array ("aria-hidden" => "true"));`
+```php
+$icon = new HtmlTag("span", array ("text" => "&times;"), array ("aria-hidden" => "true"));
+```
 
 So you do not need to call setters one by one.
 
-### About clone:
+### About clone
 I have write a clone method in class HtmlTag, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
 * Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned and lost in the cloned model.
 * Remember that function setInnerElement (setItems) will do append thing. Push the same thing into cloned one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
 
-Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.
+___Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.
 
-# Documents:
+# Documents
 
-## Grid System:
+## Grid System
 I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
 
 There is no alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. that's what we do in Xantico also, create a div model (use Typograph), and give it grids.
 
 That's how we specify grids for a model:
-`$div = new Typography("div:col-sm-4");`
-`$div->setInnerElements($yourModel);`
+
+```php
+$div = new Typography("div:col-sm-4");
+$div->setInnerElements($yourModel);
+```
 
 Then put your grid div into a row. the same as Bootstrap does again:
 
-`$row = new Typography("div:row");`
-`$row->setInnerElements($div1);`
+```php
+$row = new Typography("div:row");
+$row->setInnerElements($div1);
+```
 
 It's still verbose in this part, but at least it's easy to understand. Sorry for that, tell me if you got better ideal.
 
-## Components:
+## Components
 This is what the coolest part.
 
-### Alerts:
+### Alerts
 Initialize a Alert model:
 
-`$alert = new Alert();`
+```php
+$alert = new Alert();
+```
 
 Give it scene:
 
-`$alert->setColorSet("success");`
+```php
+$alert->setColorSet("success");
+```
 
 Give text:
 
-`$alert->setText("You successfully read this important alert message.");`
+```php
+$alert->setText("You successfully read this important alert message.");
+```
 
 Give more contents inside:
 
-`$alert->setInnerElements(array (new Typography("strong", array ("text" => "Well done!")), "You successfully read this important alert message."));`
+```php
+$alert->setInnerElements(array (new Typography("strong", array ("text" => "Well done!")), "You successfully read this important alert message."));
+```
 
 To be with a close button on right-top corner:
 
-`$alert->withCloseButton();`
+```php
+$alert->withCloseButton();
+```
 
-### Badges:
+### Badges
 Initalize a Badge model, with text you show by it:
 
-`$badge = new Badge("42");`
+```php
+$badge = new Badge("42");
+```
 
 Usually we put badges inside button, table cell or an anchor tag. You can do it like this:
 
-`$a = new Typography("a");`
-`$a->setInnerElements(array ("Inbox", $badge));`
+```php
+$a = new Typography("a");
+$a->setInnerElements(array ("Inbox", $badge));
+```
 
 ### Breadcrumb
 To initialize a breadcrumb navigation bar is easy:
 
-`$bc = new Breadcrumb();`
+```php
+$bc = new Breadcrumb();
+```
 
 Breadcrumb absolutely need crumbs... I mean, paths. set them by setItems:
 
-`$bc->setItems (array ("text" => "Home"), array ("text" => "Library"), array ("text" => "Data", "url" => "#"));`
+```php
+$bc->setItems (
+    array ("text" => "Home"), 
+    array ("text" => "Library"), 
+    array ("text" => "Data", "url" => "#")
+);
+```
 
 Xantico consider crumbs shall be with a URL. It will be "#" as default if you don't specifiy it.
 
 Here I prepare a trivial class for user to setup items of Breadcrumb: class Crumb. In above code we put arraies as breadcrumb items. But please image that sometimes we are really easy to mis-spell index names, or messed array hierarchy. That will make Xantico difficult to debug. use Crumb to setup items make things clear.
 
-`$bc->setItems (new Crumb("Home", "#"), new Crumb("Library"), new Crumb("Data"));`
+```php
+$bc->setItems (
+    new Crumb("Home", "#"), 
+    new Crumb("Library"), 
+    new Crumb("Data")
+);
+```
 
-Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. 
+___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. 
 
 Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in active:
 
-`$bc->setActiveIndex(2); // remember all index start from zero (0)`
+```php
+$bc->setActiveIndex(2); // remember all index start from zero (0)
+```
 
 I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
 
 ### Button
 Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
 
-`$btn = new Button();`
+```php
+$btn = new Button();
+```
 
 Nothing different. Most time we specify a color scene to Bootstrap component by the same way:
 
-`$btn->setColorSet('success');`
+```php
+$btn->setColorSet('success');
+```
 
 And there are 4 sizes for buttons:
 
-`$btn->setSize(5); // 5 == btn-lg, whatever 1 is not used by Bootstrap. some personal Bootstrap themes use it.`
+```php
+$btn->setSize(5); // 5 == btn-lg, whatever 1 is not used by Bootstrap. some personal Bootstrap themes use it.
+```
 
 There also online or block style for buttons. Use them by this way:
 
-`$btn->setIsOutline();`
-`$btn->setIsBlock();`
+```php
+$btn->setIsOutline();
+$btn->setIsBlock();
+```
 
 They could be exist at same time (A outline, block button, with success color scene). Use setIsDisabled to make button unable to be clicked. and Use setUrl to transfer to an Url after you click it.
 
-`$btn->setUrl("http://github.com");`
+```php
+$btn->setUrl("http://github.com");
+```
 
-Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.
+___Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.
 
 ### Carousel
 Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
 
-`$caro = new Carousel();`
+```php
+$caro = new Carousel();
+```
 
-`        $caro->setItems(array (
-            new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
-            new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
-            new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
-        ));`
+```php
+$caro->setItems(array (
+    new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
+    new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
+    new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
+));
+```
 
 Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
 
-Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.
+___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.
 
 Carousel model is with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
 
-`$caro->setWithIndicator(false);`
-`$caro->setWithControl(false);`
+```php
+$caro->setWithIndicator(false);
+$caro->setWithControl(false);
+```
 
 ### Dropdown menu
 I have to say dropdown model is one most weird model of Xantico. It got two parts of it: button part and menu part. And it doesn't have an outer tag to include them all. That's due to as a button going to call dropdown menu, it has to be set many attributes on it. It seems that the button hard to be apart from the dropdown menu. so in this model, you can decide you could render only button, or menu, or both. 
 
 To initialize a Dropdown menu:
 
-`$dpm = new Dropdown();`
+```php
+$dpm = new Dropdown();
+```
 
 To give it items. again we use Droplet as the "trivial class":
 
-`$dd->setItems(array (
-            array ("text" => "Action", "url" => "#"),
-            new Droplet("Another action", "#"), 
-            new Droplet("Something else here", "#"),
-            new Droplet("", "", false, true),
-            new Droplet("Nav header", "", true),
-            new Droplet("Seperated link", "#") 
-        );)`
+```php
+$dd->setItems(array (
+    array ("text" => "Action", "url" => "#"),
+    new Droplet("Another action", "#"), 
+    new Droplet("Something else here", "#"),
+    new Droplet("", "", false, true),
+    new Droplet("Nav header", "", true),
+    new Droplet("Seperated link", "#") 
+);
+```
 
 There is one Droplet set to be head, and another set to be seperator. check their appereances on browser. 
 
 With a dropup effect:
 
-`$dd->setType("dropup");`
+```php
+$dd->setType("dropup");
+```
 
 Now if you want to use your own button. Remember that your button have to be instance of HtmlTag (your can give your own menu too): 
 
-`$dd->setButton($yourBtn);`
+```php
+$dd->setButton($yourBtn);
+```
 
 In final put your dropdown (w/ button and menu) into a div. This will give a "dropdown/up" class to it. You can safely assign your dropdown menu to any place, even a Navbar.
 
-`$ddDiv->setInnerElements($dropdown);`
+```php
+$ddDiv->setInnerElements($dropdown);
+```
 
-### Form:
+### Form
 (Not finish yet. Wait for my good news.)
 
 ### Icon
