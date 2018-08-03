@@ -104,12 +104,12 @@ Secondary arugments in most models will pass values to class attrbutes (sometime
 So you do not need to call setters one by one.
 
 ### About clone:
-* I have write a clone method by myself, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
+I have write a clone method in class HtmlTag, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
-* Once the inner element (or item) is an array, althought elements in that array are instance of HtmlTag, they will not be clones.
-* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into inner elements array will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
+* Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned.
+* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into clone one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
 
-Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset them when rendering and sometimes not. I will keep this work well in future.
+Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.
 
 # Documents:
 
