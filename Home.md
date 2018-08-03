@@ -43,17 +43,13 @@ The same thing you initialize a class named Jumbotron. in below what component y
 
 Give some text to the jumbotron (all setters return $this instance, you can operate in chain like this):
 
-`
-$jumbotron->setHeader("Theme example")
-->setText("This is a template showcasing the optional theme stylesheet included in Bootstrap. Use it as a starting point to create something more unique by building on or modifying it.");
-`
+`$jumbotron->setHeader("Theme example")`
+`->setText("This is a template showcasing the optional theme stylesheet included in Bootstrap. Use it as a starting point to create something more unique by building on or modifying it.");`
 
 That's all, Latest part you need a container to put your jumbotron in:
 
-`
-$container = new Typography("div:container", null, array("role"=> "main"));
-$container->setInnerElements(array ($jumbotron)); 
-`
+`$container = new Typography("div:container", null, array("role"=> "main"));`
+`$container->setInnerElements(array ($jumbotron));`
 
 Now we finish it and render the HTML code to see your results.
 
@@ -71,7 +67,7 @@ If you like it, check more from the Docs. Have a nice day!
 # To know rules of Xantico:
 Once you followed the instructions to build a Jumbotron on your webpage, you might know the most cues about my code. There are still something you have to know:
 
-## class diagram:
+## Class diagram:
 Well, I am so lazy to move my hand to handle a mouse, to start any CAD to show you the Class Diagram of Xantico. There are only few things you have to remember:
 * Class HtmlTag is the root of every models. It can render all Html tags with giving attributes and inner contents.
 * Class Typograph extends HtmlTag. It has most attributes of Bootstrap standards. like color set (success, info, warning etc...).
@@ -92,16 +88,20 @@ All setters of array type attr. are doing append thing. like setCustomClass, set
 
 Single variable, an array or multiple arguments are all acceptable for array setters:
 
-`
-$htmltag->setInnerElements($inner1);
-$htmltag->setInnerElements($inner2); // the secondary elements will be appended.
+`$htmltag->setInnerElements($inner1);`
+`$htmltag->setInnerElements($inner2); // the secondary elements will be appended.`
 
-$htmltag->setInnerElements($inner1, $inner2); // these two arguments will be convert into an array automatically.
+`$htmltag->setInnerElements($inner1, $inner2); // these two arguments will be convert into an array automatically.`
 
-$htmltag->setInnerElements([$inner1, $inner2]); // regular usage.
-`
+`$htmltag->setInnerElements([$inner1, $inner2]); // regular usage.`
 
 They are the same thing. and the same behaviour to setItems/setAttrs etc... 
+
+Secondary arugments in most models will pass values to class attrbutes (sometimes it is in the 1st position). And the 3rd arguments will pass values to html attributes. This is one way you can quick setup a model.
+
+`$icon = new HtmlTag("span", array ("text" => "&times;"), array ("aria-hidden" => "true"));`
+
+So you do not need to call setters one by one.
 
 ### About clone:
 * I have write a clone method by myself, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
