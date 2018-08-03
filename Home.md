@@ -1,7 +1,7 @@
 # Welcome to the Xantico wiki!
 
 ## What is Xantico:
-This name is owned by a Mayan fire god. Btw it looks cool. I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working on building contents management system by PHP a lot. 
+This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building contents management system with PHP. 
 
 ## How to use Xantico:
 1. Put all files under model/ folder into where your models live.
@@ -10,8 +10,8 @@ This name is owned by a Mayan fire god. Btw it looks cool. I decide use it to na
 4. Enjoy it!
 
 ## System Requirements:
-* I am not very sure, maybe > PHP 5.3?
-* note: My code built with Boostrap 3.3.7 standards.
+* I am not very sure, maybe PHP > 5.3?
+* note: My development environ. is under XAMPP v3.2.2. and using Boostrap 3.3.7 standards.
 
 ## Start a Bootstrap Palette:
 Once your can access my model, you can start your drawing! The first thing you need to do is initialize a Bootstrap Palette.
@@ -26,11 +26,12 @@ Although I wish that not too many prepare work to do, you still have to decide w
 
 There are something optional to load more for my samples:
 
-`        $btPalette->setCustomCSSFiles("https://v3.bootcss.com/dist/css/bootstrap-theme.min.css");
-        $btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js');
+`
+$btPalette->setCustomCSSFiles("https://v3.bootcss.com/dist/css/bootstrap-theme.min.css");
+$btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js');
 `
 
-(There still one line for customizing Style Sheet contents. I just skip it.)
+(There still one line for customizing Style Sheet contents. I am going to skip it.)
 
 Then we can start to boost Bootstrap!
 
@@ -40,32 +41,81 @@ Then we can start to boost Bootstrap!
 
 The same thing you initialize a class named Jumbotron. in below what component you want to use, there shall be a name matched class you'd like to initialize, like buttons (Button), labels (Label) or tables (Table) etc...
 
-Give some text to the jumbotron:
+Give some text to the jumbotron (all setters return $this instance, you can operate in chain like this):
 
-`        $jumbotron->setHeader("Theme example")
-            ->setText("This is a template showcasing the optional theme stylesheet included in Bootstrap. Use it as a starting point to create something more unique by building on or modifying it.");
+`
+$jumbotron->setHeader("Theme example")
+->setText("This is a template showcasing the optional theme stylesheet included in Bootstrap. Use it as a starting point to create something more unique by building on or modifying it.");
 `
 
 That's all, Latest part you need a container to put your jumbotron in:
 
-`       $container = new Typography("div:container", null, array("role"=> "main"));
-        $container->setInnerElements(array ($jumbotron)); 
+`
+$container = new Typography("div:container", null, array("role"=> "main"));
+$container->setInnerElements(array ($jumbotron)); 
 `
 
-you can finish it and render the HTML code to see your results.
+Now we finish it and render the HTML code to see your results.
 
-`       $btPalette->setBodyContents(array($container));
-        $btPalette->render(true);
+`
+$btPalette->setBodyContents(array($container));
+$btPalette->render(true);
 `
 
-Now switch to your browser and key in the URL you can access your code. To see what does happen. There are bunch of beautiful, disciplined Bootstrap html code generated on your web page. This project would keep this rhythm to create more useful Bootstrap class, even more Bootstrap themes you can use on your work directly. 
+Now switch to your browser and key in the URL where you access your web page to see what does happen. There are bunch of beautiful, disciplined and well-formatted html code generated on page, and they are Bootstrap!.
 
-Wish you like it!
+My sample code mimics Bootstrap official guide webpage, built the most components what Bootstrap can do. This project would wish to keep this rhythm to create more useful Bootstrap model classes, even a full set of Bootstrap theme you can use on your works directly. 
+
+If you like it, check more from the Docs. Have a nice day!
+
+# To know rules of Xantico:
+Once you followed the instructions to build a Jumbotron on your webpage, you might know the most cues about my code. There are still something you have to know:
+
+## class diagram:
+Well, I am so lazy to move my hand to handle a mouse, to start any CAD to show you the Class Diagram of Xantico. There are only few things you have to remember:
+* Class HtmlTag is the root of every models. It can render all Html tags with giving attributes and inner contents.
+* Class Typograph extends HtmlTag. It has most attributes of Bootstrap standards. like color set (success, info, warning etc...).
+* All other models extends Typograph, and own they specifized attributes and methods. like a Panel model has its head and body attr.. Table has its cell data.
+
+`<class> HtmlTag <-- inheritance -- <class> Typograph <-- inheritance -- <class> (All others)`
+
+finished.
+
+## More things you have to know:
+If you want to put html elements and text inside of another html element at the same time (use setInnerElements and setText), Xantico will show text only with high priority. If you want to show both, insert you text as string via setInnerElements and only.
+
+`$anotherHtml->setInnerElements ([$htmltag, "text"])`
+
+This is Okay.
+
+All setters of array type attr. are doing append thing. like setCustomClass, setCustomStyle, setAttrs. And they all has another method: truncateClass (truncateAttrs etc...) to do the reset thing. (I am thinking to change this two methods into set/append ones in coming version instead).
+
+Single variable, an array or multiple arguments are all acceptable for array setters:
+
+`
+$htmltag->setInnerElements($inner1);
+$htmltag->setInnerElements($inner2); // the secondary elements will be appended.
+
+$htmltag->setInnerElements($inner1, $inner2); // these two arguments will be convert into an array automatically.
+
+$htmltag->setInnerElements([$inner1, $inner2]); // regular usage.
+`
+
+They are the same thing. and the same behaviour to setItems/setAttrs etc... 
+
+### About clone:
+* I have write a clone method by myself, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
+* Inner elements and items (ol, ul) will be cloned.
+* Once the inner element (or item) is an array, althought elements in that array are instance of HtmlTag, they will not be clones.
+* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into inner elements array will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
+
+Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset them when rendering and sometimes not. I will keep this work well in future.
 
 # Documents:
-## Grid System
+
+## Grid System:
 I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
 
-## Components
+## Components:
 This is what the coolest part.
 
