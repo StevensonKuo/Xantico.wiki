@@ -269,7 +269,7 @@ They could be exist at same time (A outline, block button, with success color sc
 $btn->setUrl("http://github.com");
 ```
 
-___Note: setUrl will make Button model to generate an a tag from a button tag. Some model behaviours will change.___
+___Note: setUrl will make Button model to generate an a tag instead of a button tag. Some model behaviours will change.___
 
 ### Carousel
 Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
