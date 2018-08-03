@@ -33,7 +33,7 @@ $btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js'
 
 (There still one line for customizing Style Sheet contents. I am going to skip it.)
 
-Then we can start to boost Bootstrap!
+Then we can start to put some colors!
 
 ### Create a Jumbotron for instance:
 
@@ -106,8 +106,8 @@ So you do not need to call setters one by one.
 ### About clone:
 I have write a clone method in class HtmlTag, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
-* Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned.
-* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into clone one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
+* Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned and lost in the cloned model.
+* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into cloned one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
 
 Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.
 
@@ -116,6 +116,72 @@ Note: The third I am not doing well inside my code, sometimes model will truncat
 ## Grid System:
 I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
 
+There is no alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. that's what we do in Xantico also, create a div model (use Typograph), and give it grids.
+
+That's how we specify grids for a model:
+`$div = new Typography("div:col-sm-4");`
+`$div->setInnerElements($yourModel);`
+
+Then put your grid div into a row. the same as Bootstrap does again:
+
+`$row = new Typography("div:row");`
+`$row->setInnerElements($div1);`
+
+It's still verbose in this part, but at least it's easy to understand. Sorry for that, tell me if you got better ideal.
+
 ## Components:
 This is what the coolest part.
 
+### Alerts:
+Initialize a Alert model:
+
+`$alert = new Alert();`
+
+Give it theme:
+
+`$alert->setColorSet("success");`
+
+Give text:
+
+`$alert->setText("You successfully read this important alert message.");`
+
+Give more contents inside:
+
+`$alert->setInnerElements(array (new Typography("strong", array ("text" => "Well done!")), "You successfully read this important alert message."));`
+
+To be with a close button on right-top corner:
+
+`$alert->withCloseButton();`
+
+### Badges:
+Initalize a Badge model, with text you show on it:
+
+`$badge = new Badge("42");`
+
+Usually we put badges inside button, table cell or an anchor tag. You can do it like this:
+
+`$a = new Typography("a");`
+`$a->setInnerElements(array ("Inbox", $badge));`
+
+### Breadcrumb
+To initialize a breadcrumb navigation bar is easy:
+
+`$bc = new Breadcrumb();`
+
+Breadcrumb absolutely need crumbs... I mean, paths. set them by SetItems:
+
+`$bc->setItems (array ("text" => "Home"), array ("text" => "Library"), array ("text" => "Data", "url" => "#"));`
+
+Xantico consider crumbs shall be with a URL. It will be "#" as default if you don't specifiy it.
+
+Here I prepare a trivial class for user to setup items of Breadcrumb: class Crumb. In above code we put arraies as breadcrumb items. But please image that sometimes we are really easy to mis-spell index names, or messed array hierarchy. That will make Xantico difficult to debug. use Crumb to setup items make things clear.
+
+`$bc->setItems (new Crumb("Home", "#"), new Crumb("Library"), new Crumb("Data"));`
+
+Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. 
+
+Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in active:
+
+`$bc->setActiveIndex(2); // remember all index start from zero (0)`
+
+I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
