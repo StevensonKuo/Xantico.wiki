@@ -1,22 +1,24 @@
 # Welcome to the Xantico wiki!
 
-## What is Xantico:
+## What is Xantico
 This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building contents management system with PHP. 
 
-## How to use Xantico:
+## How to use Xantico
 1. Put all files under model/ folder into where your models live.
 2. Things under controller/ and view/ folders are not necessary.
 3. Include models how you usually do.
 4. Enjoy it!
 
-## System Requirements:
-* I am not very sure, maybe PHP > 5.3?
+## System Requirements
+* I am not very sure, maybe PHP >= 5.3?
 * note: My development environ. is under XAMPP v3.2.2. and using Boostrap 3.3.7 standards.
 
-## Start a Bootstrap Palette:
+## Start a Bootstrap Palette
 Once your can access my model, you can start your drawing! The first thing you need to do is initialize a Bootstrap Palette.
 
-`$btPalette = new Bootstrap();`
+``php
+$btPalette = new Bootstrap();
+``
 
 (you can see my sample code in view/BootstrapView.php.)
 
