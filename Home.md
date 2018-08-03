@@ -227,7 +227,7 @@ $bc->setItems (
 );
 ```
 
-___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose. ___
+___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose.___
 
 Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in active:
 
@@ -342,4 +342,57 @@ $ddDiv->setInnerElements($dropdown);
 ### Form
 (Not finish yet. Wait for my good news.)
 
-### Icon
+### Icons
+Icons are another bright feature about Bootstrap. We initialize an Icon model with a name to:
+
+```php
+$icon = new Icon("asterisk");
+```
+
+However the name must be valid. Bootstrap included Glphyicons font. check the icons here: [Glphyicons](https://getbootstrap.com/docs/3.3/components/#glyphicons).
+
+If you want to use another font icon set, you have to includes that font in your personal CSS like font-awesome (fa). Mostly a Bootstrap theme has it's own icon set. to change the icon set, you can do this way:
+
+```php
+$icon->setIconSet("glyphicon");
+```
+
+To put a icon inside of button, it's barrier free:
+
+```php
+$btn->setInnerElement(["Save", new Icon("floppy-disk")]);
+```
+
+### Images
+A image element in Bootstrap may be called a thumbnail or something else up to the purpose. I decide to name this Image to deal all issues we using img tags in HTML. 
+
+Create a thumbnail is nothing big. Specify thumbnail to class when you initialize it is the all things we have to do.
+
+```php
+$thumbnail = new Image("thumbnail");
+$thumbnail->setSource("holder.js");
+``` 
+
+___Note: Again, you shall replace holder.js with your own picture path.___
+
+Future work Image model might be to support gallery and avatar effects that usually seen in Bootstrap. Don't tuned.
+
+### Input
+(The same as Form model. Suppose they will be done together in coming verison.)
+
+### Jumbotron
+(See the Start part.)
+
+### Labels
+Indeed Label model re-use Badge functions. You can build a label with Label model or Badge model instead:
+
+```php
+$lbl = (new Badge("A Label"))->setType("label"); // <-- inside Label constructor, exactly we call a badge model ... lol
+$lbl = new Label("A Label");
+```
+
+However badges are really look the similar to labels. I think it's not a big thing you are confused the both like me.
+
+About the size problem of labels, they operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...) on Bootstrap official webpage. So Label model doesn't has setSize (getSize) methods.
+
+### List Group
