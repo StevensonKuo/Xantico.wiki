@@ -62,7 +62,7 @@ $btPalette->setBodyContents(array($container));
 $btPalette->render(true);
 `
 
-Now switch to your browser and key in the URL where you access your web page to see what does happen. There are bunch of beautiful, disciplined and well-formatted html code generated on page, and they are Bootstrap!.
+Now switch to browser and key in the URL where you access your web page to see what does happen. There are bunch of beautiful, disciplined and well-formatted html code generated on page, and they are Bootstrap!.
 
 My sample code mimics Bootstrap official guide webpage, built the most components what Bootstrap can do. This project would wish to keep this rhythm to create more useful Bootstrap model classes, even a full set of Bootstrap theme you can use on your works directly. 
 
