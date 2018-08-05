@@ -399,3 +399,113 @@ However badges are really look similar to labels. I think it's not a big thing y
 About the size problem of labels, they operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...) on Bootstrap official demo webpage. So Label model doesn't has setSize (getSize) methods.
 
 ### List Group
+There are two kind of list groups, one is with anchor tag and another is without. To build list group is easy as like dropdown menus or navis we will mention below.
+
+To create instance:
+
+```php
+$listGroup = new ListGroup();
+```
+
+And we insert class Listle as it's item:
+
+```php
+$listGroup->setItems(array (
+    new Listle("Cras justo odio"),
+    new Listle("Dapibus ac facilisis in"),
+    new Listle("Morbi leo risus"),
+    new Listle("Porta ac consectetur ac"),
+    new Listle("Vestibulum at eros") 
+));
+```
+
+Once you inserted items, you can modify them by this way:
+
+```php
+$listGroup->getItem(0)->url = "#";
+$listGroup->getItem(0)->active = true;
+```
+
+In Listle, we defined a head at the 3rd parameter so you can use inside a list group quickly:
+
+```php
+new Listle("Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.", "#", "List group item heading", true);
+```
+
+### Navs
+Use a nav is like a dropdown menu, a list group or a navbar. Indeed side a navbar, we implement the menu by Nav model. to create a nav instance:
+
+```php
+$nav = new Nav();
+``` 
+
+It also has items, activeIndex and disabled attributes. Nav uses Navlet as the trivial calss. Because a Navbar model uses Nav model as it's list, a Navbar uses Navlet as items. To set a item of Nav is like this way, and the text parameter could be more Xantico model:
+
+```php
+$nav->setItems(array (
+    array ("text" => "Home", "url" => "#"),
+    new Navlet("About", "#"), // 要有 url 才有 anchor tag, 不然長像不對
+    new Navlet("Contact", "#"),
+    new Navlet ($innerDropdown) 
+);
+```
+
+Bootstrap provides two styles (many more) for navs:
+
+```php
+$nav1->setIsPills();
+$nav2->setIsTabs();
+```
+
+A nav could not be pills look and tabs one at them same time.
+
+### Navbars
+A navbar is usually that you put on top of page as fixed. and links you want navigate your visitors. However to use a navbar is much the same as nav something else. To create a Navbar:
+
+```php
+$navbar = new Navbar();
+```
+
+Besides lists, there is a header usually be used a brand of your site. Put it on by this way:
+
+```php
+$navbar->setHeader("Bootstrap theme");
+```
+
+Items and activeIndex attributes are also work for Navbar. Additionally there is a magic button for Navbar that once you resize your browser window into narrow width, that button will appear to replace overflowed navs. To activate this button:
+
+```php
+$navbar->setCollapseButton();
+```
+
+It will be set up automatically. And there are also foreground and background style setter for a Navbar:
+
+```php
+$navbar->setFgStyle("inverse"); // this shows a Navbar as dark style.
+```
+
+### Panels
+Panels expected with header and body. some Bootstrap call it widget or iBox. It shows more features like a tool set in right corner and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
+
+```php
+$panel = new Panel();
+$panel->setHeading("Panel title")
+    ->setBodyContents("Panel content")
+    ->setColorSet("default");
+```
+
+### Progress Bars
+...
+
+### Tables
+...
+
+### Typography
+...
+
+### Video:
+Basically it uses HTML 5 feature, exactly it isn't a Bootstrap model... 
+
+### Well
+It's nothing big for creating a Well element. I even doesn't make this model. you can just call a Typography model with "div:well" to implement it.
+ 
