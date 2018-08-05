@@ -470,6 +470,7 @@ Besides lists, there is a header usually be used a brand of your site. Put it on
 
 ```php
 $navbar->setHeader("Bootstrap theme");
+$navbar->setIsTop(true); // this is how you put it on top. 
 ```
 
 Items and activeIndex attributes are also work for Navbar. Additionally there is a magic button for Navbar that once you resize your browser window into narrow width, that button will appear to replace overflowed navs. To activate this button:
@@ -485,7 +486,7 @@ $navbar->setFgStyle("inverse"); // this shows a Navbar as dark style.
 ```
 
 ### Panels
-Panels expected with header and body. some Bootstrap call it widget or iBox. It shows more features like a tool set in right corner and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
+A Panel is expected to be with header and body. It be called widget or iBox in some personal Bootstrap themes. It shows more features like a tool set in right corner and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
 
 ```php
 $panel = new Panel();
