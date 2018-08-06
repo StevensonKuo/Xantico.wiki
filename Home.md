@@ -144,10 +144,10 @@ $div = new Typography("div:col-sm-4");
 $div->setInnerElements($yourModel);
 ```
 
-Then put your grid div into a row. the same as Bootstrap does again:
+Then put your grid div into a row. the same as Bootstrap does again (if the Typography model you gonna create is a div html tag, you can skip typing "div"):
 
 ```php
-$row = new Typography("div:row");
+$row = new Typography(":row"); // <-- create a div tag with class row
 $row->setInnerElements($div1);
 ```
 
@@ -453,11 +453,8 @@ $nav->setItems(array (
 Bootstrap provides two styles (many more) for navs:
 
 ```php
-$nav1->setIsPills();
-$nav2->setIsTabs();
+$nav1->setStyle("pills"); // pills and tabs to chosen.
 ```
-
-A nav could not be pills look and tabs one at them same time.
 
 ### Navbars
 A navbar is usually that you put on top of page as fixed. and links you want navigate your visitors. However to use a navbar is much the same as nav something else. To create a Navbar:
