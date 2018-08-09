@@ -1,7 +1,7 @@
 # Welcome to the Xantico wiki!
 
 # Table of Contents:
-* [Demo](## Demo)
+* [Demo](##Demo)
 * [What is Xantico](#What is Xantico)
 * [System Requirements](#System Requirements)
 * [Start a Bootstrap Palette](#Start a Bootstrap Palette)
