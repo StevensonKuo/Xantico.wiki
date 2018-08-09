@@ -42,7 +42,7 @@ $btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js'
 
 Then we can start to put some colors!
 
-### Create a Jumbotron for instance:
+### Create a Jumbotron for instance
 
 ```php
 $jumbotron = new Jumbotron();
