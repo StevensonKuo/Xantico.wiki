@@ -1,11 +1,5 @@
 # Welcome to the Xantico wiki!
 
-# Table of Contents:
-* [Demo](#demo)
-* [What is Xantico](#what-is-xantico)
-* [System Requirements](#system-requirements)
-* [Start a Bootstrap Palette](#start-a-bootstrap-palette)
-
 ## Demo
 Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/). This page is all the same with a demo on Bootstrap official webpage. The worth part is to have a chance looking at html source code.
 
