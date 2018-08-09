@@ -259,7 +259,7 @@ And there are 4 sizes for buttons:
 $btn->setSize(5); // 5 == btn-lg, whatever 1 is not used by Bootstrap. some personal Bootstrap themes use it.
 ```
 
-There also online or block style for buttons. Use them by this way:
+There are also online or block style for buttons. Use them by this way:
 
 ```php
 $btn->setIsOutline();
@@ -293,7 +293,7 @@ Notice that Slidle is that "trivial class" for Carousel, again you can replace t
 
 ___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.___
 
-Carousel model is with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
+Carousel model could be with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
 
 ```php
 $caro->setWithIndicator(false);
@@ -346,7 +346,7 @@ $ddDiv->setInnerElements($dropdown);
 (Not finish yet. Wait for my good news.)
 
 ### Icons
-Icons are another bright feature about Bootstrap. We initialize an Icon model with a name to:
+Icons are another bright feature about Bootstrap. We initialize an Icon model with a name:
 
 ```php
 $icon = new Icon("asterisk");
@@ -387,7 +387,7 @@ Future work Image model might be to support gallery and avatar effects that usua
 (See the Start part.)
 
 ### Labels
-Indeed Label model re-use Badge functions. You can build a label with Label model or Badge model instead:
+Indeed Label model re-uses Badge class. You can build a label by Badge model instead:
 
 ```php
 $lbl = (new Badge("A Label"))->setType("label");
@@ -433,13 +433,13 @@ new Listle("Donec id elit non mi porta gravida at eget metus. Maecenas sed diam 
 ```
 
 ### Navs
-Use a nav is like a dropdown menu, a list group or a navbar. Indeed side a navbar, we implement the menu by Nav model. to create a nav instance:
+Using a nav is like a dropdown menu, a list group or a navbar. Indeed side a navbar, we implement the menu by Nav model. to create a nav instance:
 
 ```php
 $nav = new Nav();
 ``` 
 
-It also has items, activeIndex and disabled attributes. Nav uses Navlet as the trivial calss. Because a Navbar model uses Nav model as it's list, a Navbar uses Navlet as items. To set a item of Nav is like this way, and the text parameter could be more Xantico model:
+It also has items, activeIndex and disabled attributes. Nav uses Navlet as the trivial calss. Because a Navbar model uses Nav model as it's list, so a Navbar uses Navlet as items also. To set a nav item is like this, the text parameter could be more then one Xantico model:
 
 ```php
 $nav->setItems(array (
@@ -483,7 +483,7 @@ $navbar->setFgStyle("inverse"); // this shows a Navbar as dark style.
 ```
 
 ### Panels
-A Panel is expected to be with header and body. It be called widget or iBox in some personal Bootstrap themes. It shows more features like a tool set in right corner and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
+A Panel is expected to be with header and body. It be called widget or iBox in some personal Bootstrap themes. It shows more features like a tool set in right corner, minimizable and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
 
 ```php
 $panel = new Panel();
@@ -505,5 +505,5 @@ $panel->setHeading("Panel title")
 Basically it uses HTML 5 feature, exactly it isn't a Bootstrap model... 
 
 ### Well
-It's nothing big for creating a Well element. I even doesn't make this model. you can just call a Typography model with "div:well" to implement it.
+It's nothing big for creating a Well element. I even don't make this model. you can just call a Typography model with "div:well" to implement it.
  
