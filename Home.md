@@ -1,7 +1,7 @@
 # Welcome to the Xantico wiki!
 
 ## Demo
-Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/)
+Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/). This page is all the same with demo on Bootstrap official webpage. The wealth part is to have a chance looking at html source code.
 
 ## What is Xantico
 This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building contents management system with PHP. 
