@@ -1,7 +1,9 @@
 # Welcome to the Xantico wiki!
 
 ## Demo
-Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/). This page is all the same with a demo on Bootstrap official webpage. The worth part is to have a chance looking at html source code.
+Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/). 
+
+This page is all the same with a demo page on Bootstrap official website. The worth part is to have a chance looking at html source code.
 
 ## What is Xantico
 This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building contents management system with PHP. 
@@ -20,7 +22,7 @@ This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to 
 Once your can access my model, you can start your drawing! The first thing you need to do is initialize a Bootstrap Palette.
 
 ```php
-$btPalette = new Bootstrap();
+$btPalette = new Xantico();
 ```
 
 (you can see my sample code in view/BootstrapView.php.)
