@@ -481,7 +481,7 @@ $navbar->setCollapseButton();
 It will be set up automatically. And there are also foreground and background style setter for a Navbar:
 
 ```php
-$navbar->setFgStyle("inverse"); // this shows a Navbar as dark style.
+$navbar->setStyle("inverse"); // this shows a Navbar as dark style.
 ```
 
 ### Panels
