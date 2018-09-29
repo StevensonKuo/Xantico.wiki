@@ -184,10 +184,10 @@ $row2 = new Typography("div:row");
 $row2 = new Typography(":row"); // <-- div is the default tag.
 ```
 
-Actually, string after ':' will be passed to attribute **class** of a HTML tag.
+Actually, string after **:** will be passed to attribute **class** of a HTML tag.
 
 ### Code
-Indeed `<class>`**Code** makes a block of highlighted programming language. As we using PHP, this is the sample:
+`<class>`**Code** makes a block of highlighted programming language. As we using PHP, this is the sample:
 
 ```php
 $code = new Code("<?php phpinfo(); ?>"); // don't forget the php beginning/ending tag <?php ?>.
@@ -195,7 +195,7 @@ $code = new Code("<?php phpinfo(); ?>"); // don't forget the php beginning/endin
 
 If you only wish to create a inline code piece, `<class>`**HtmlTag** helps you. `<class>`**Code** just does too much things.
 
-```
+```php
 $codeInline->setInnerText("<section>");
 $codeSection = new HtmlTag("p");
 $codeSection->setInnerHtml("For example, $codeInline should be wrapped as inline.");
