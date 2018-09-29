@@ -50,7 +50,7 @@ $btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js'
 
 (There still one line for customizing Style Sheet contents. I am going to skip it.)
 
-Then you can start to put some colour! (Suddenly realized that md is made by a British.)
+Then you can start to put some color!
 
 ### Create a Jumbotron for instance
 
@@ -58,7 +58,7 @@ Then you can start to put some colour! (Suddenly realized that md is made by a B
 $jumbotron = new Jumbotron();
 ```
 
-The same thing you initialize a class named Jumbotron. in below what component you want to use, there shall be a name matched class you'd like to initialize, like buttons (Button), labels (Label) or tables (Table) etc...
+You initialize a class named Jumbotron. in below what component you want to use, there shall be a name matched class you'd like to initialize, like buttons (Button), labels (Label) or tables (Table) etc...
 
 Give some text to the jumbotron (all setters return $this instance, you can operate in chain like Javascript):
 
@@ -88,7 +88,7 @@ My sample code mimics almost all of Bootstrap official guide web-page. This proj
 If you like it, check more from the docs. Have a nice day!
 
 # To know rules of Xantico
-Once you followed the instructions to build a Jumbotron on your web-page, you might know the most cues about my code. There are still something you have to know:
+Once you followed the instructions to build a jumbotron on your web-page, you might know the most cues about my code. There are still something you have to know:
 
 ## Class diagram
 Here I am not going to show the class diagram of Xantico. But there are only few things you have to remember:
@@ -96,13 +96,13 @@ Here I am not going to show the class diagram of Xantico. But there are only few
 * Class Typography extends HtmlTag. It has most attributes of Bootstrap standards. like contextual colours (success, info, warning etc...).
 * All other models extends Typography, and own they specified attributes and methods. like a Panel model has its head and body attr.. Table has its cell data.
 
-`<class> HtmlTag <-- inheritance -- <class> Typography <-- inheritance -- <class> (All of the others)`
+`<class>`**HtmlTag** <-- inheritance -- `<class>`**Typography** <-- inheritance -- `<class>`**(All of the others)**
 
 finished.
 
 ## More things you have to know
 ### 1.
-If you want to put html elements and text inside of another html element at the same time (use setInnerElements and setText), Xantico will show text before inner elements. However you can directly set your text as an inner element in your own order.
+If you put Xantico classes and text inside of another class at the same time (both `setInnerElements` and `setText` be called), Xantico will show text before inner elements. However you can directly set text as an inner element in your own order.
 
 ```php
 $anotherHtml->setInnerElements ([$htmltag, "some text", $anotherHtmlTag])
@@ -111,7 +111,7 @@ $anotherHtml->setInnerElements ([$htmltag, "some text", $anotherHtmlTag])
 This is Okay.
 
 ### 2.
-Most setters of array type attributes are converting parameters into an array automatically. They are setCustomClass, setCustomStyle, setAttrs etc... And they all have appending methods (appendCustomClass, appendCustomStyle).
+Most setters of array type attributes are converting parameters into an array automatically. They are `setCustomClass`, `setCustomStyle`, `setAttrs` etc... And they all have appending methods (`appendCustomClass`, `appendCustomStyle` etc...).
 
 Single variable, an array or multiple arguments are all acceptable for array setters:
 
@@ -124,7 +124,7 @@ $htmltag->setInnerElements($inner1, $inner2); // these two arguments will be con
 $htmltag->setInnerElements([$inner1, $inner2]); // regular usage.
 ```
 
-They are the same thing. and the same behaviour to setItems/setAttrs etc... 
+They are the same thing. and the same behaviour to `setItems`/`setAttrs` etc... 
 
 ### 3.
 The first arugment of most Xantico classes will consider to be inner text of specify type of it. The secondary arugment in most models will pass values to class attrbutes. And the 3rd argument will pass values to html attributes. This is one way you can quick setup a model.
@@ -136,9 +136,9 @@ $p = new HtmlTag("p", array ("innerText" => "Lorem ipsum dolor sit amet."));
 So you do not need to call too many setters after declare a class.
 
 ### About clone
-I have write a clone method in class HtmlTag, in order to make sure all inner elements of a model would be cloned. but there are still some exceptions. The clone rule shall be:
+I have write a clone method in `<class>`**HtmlTag**, in order to make sure all inner elements of a model would be cloned. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
-* Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned and lost in the cloned model.
+* Once the inner element (or item) is an array, even elements in that array are instances of `<class>`**HtmlTag**, they will not be cloned and lost in the cloned model.
 * There are still many attributes hold objects, like headers, body contents else. they maybe not cloned. I will continue to work for these issue.
 
 
@@ -147,7 +147,7 @@ I have write a clone method in class HtmlTag, in order to make sure all inner el
 ### Grid System
 I suppose you already know it a lot once you started your Bootstrap trip. It's not really cool to say too much here.
 
-There is no well-posed, alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. That's what we do in Xantico also, use <class>Row create a div model and tell it the grids. 
+There is no well-posed way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. That's what we do in Xantico also, use `<class>`**Row** create a div model and tell it the grids. 
 
 That's how we specify the number of columns in one row:
 
@@ -163,8 +163,15 @@ $icon = new Icon("ok");
 $row->setColumns (array ("text" => $icon, "width" => array ("col-xs-12", "col-md-6")));
 ```
 
+There is one `grid` attribute in `<class>`**Typography**. Once you set it as a integer, Xantico also helps you to add the grid style in html. (6 to .col-md-6)
+
+```php
+$div = new Typography("div");
+$div->setGrid(6); <-- adds .col-md-6 to attribute class of the div tag.
+```
+
 ### Typography
-All basic components of Bootstrap are here, and most basic Xantico module also named <class>Typography. To put a headline like this way:
+All basic components of Bootstrap are here, and most basic Xantico classes also named `<class>`**Typography**. To put a headline like this way:
 
 ```php
 $h1 = new Typography("h1", array("innerText" => "h1. Bootstrap heading"));
@@ -177,7 +184,27 @@ $row2 = new Typography("div:row");
 $row2 = new Typography(":row"); // <-- div is the default tag.
 ```
 
-Actually, string after > : will be passed to attribute **class** of a html tag.
+Actually, string after ':' will be passed to attribute **class** of a HTML tag.
+
+### Code
+Indeed `<class>`**Code** makes a block of highlighted programming language. As we using PHP, this is the sample:
+
+```php
+$code = new Code("<?php phpinfo(); ?>"); // don't forget the php beginning/ending tag <?php ?>.
+```
+
+If you only wish to create a inline code piece, `<class>`**HtmlTag** helps you. `<class>`**Code** just does too much things.
+
+```
+$codeInline->setInnerText("<section>");
+$codeSection = new HtmlTag("p");
+$codeSection->setInnerHtml("For example, $codeInline should be wrapped as inline.");
+```
+
+___What `setInnerHtml` different from `setInnerText` is that it will not parse HTML tag as entities. Use it in such situation.___
+
+### Tables
+...
 
 
 ## Components
