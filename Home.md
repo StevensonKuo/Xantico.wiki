@@ -133,22 +133,21 @@ The first arugment of most Xantico classes will consider to be inner text of spe
 $p = new HtmlTag("p", array ("innerText" => "Lorem ipsum dolor sit amet."));
 ```
 
-So you do not need to call setters one by one.
+So you do not need to call too many setters after declare a class.
 
 ### About clone
-I have write a clone method in class HtmlTag, in order to make sure all inner elemets of one model would be cloned when you do cloning. but there are still some exceptions. The clone rule shall be:
+I have write a clone method in class HtmlTag, in order to make sure all inner elements of a model would be cloned. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
 * Once the inner element (or item) is an array, even elements in that array are instances of HtmlTag, they will not be cloned and lost in the cloned model.
-* Remember that function setInnerElement (setItems) will do append thing. Push the same thing into cloned one will make things duplicated. you shall use truncateElements (getElement) or getElement (getItem) to modify them.
+* There are still many attributes hold objects, like headers, body contents else. they maybe not cloned. I will continue to work for these issue.
 
-___Note: The third I am not doing well inside my code, sometimes model will truncate elements to reset when rendering and sometimes not. I will keep this work well in future.___
 
 # Documents
 
 ## Grid System
 I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
 
-There is no alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. that's what we do in Xantico also, create a div model (use Typograph), and give it grids.
+There is no alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. that's what we do in Xantico also, create a div model (use Typography), and give it grids.
 
 That's how we specify grids for a model:
 
