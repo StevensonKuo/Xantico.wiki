@@ -156,7 +156,7 @@ $row = new Row();
 $row->setColumns (array ("text" => ".col-md-6", "width" => 6), array ("text" => ".col-md-6", "width" => 6)); // setColumns if one alias of setItems in <class>Row.
 ```
 
-Default screen size is set to be "md" (medium). If you want to change this default thing, you can assign this by setDefaultScreenSize to what you want. Permitted values are lg, md, sm, xs that you known. However if you need multiple device screen sizes to be supported, you have to give them all as an array in index width. It's still verbose I know, like this: 
+Default screen size is set to be "md" (medium). If you want to change this default thing, you can assign this by `setDefaultScreenSize` to what you want. Permitted values are lg, md, sm, xs that you known. However if you need multiple device screen sizes to be supported, you have to give them all as an array in index width. It's still verbose I know, like this: 
 
 ```php
 $icon = new Icon("ok");
@@ -167,7 +167,7 @@ There is one `grid` attribute in `<class>`**Typography**. Once you set it as a i
 
 ```php
 $div = new Typography("div");
-$div->setGrid(6); <-- adds .col-md-6 to attribute class of the div tag.
+$div->setGrid(6); // <-- adds .col-md-6 to attribute class of the div tag.
 ```
 
 ### Typography
