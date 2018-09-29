@@ -1,7 +1,7 @@
 # Welcome to the Xantico wiki!
 
 ## Demo
-Please check the demo pages:
+Please check demo pages here:
 
 [Basic CSS](http://xantico.yhvh.tw/xantico-bt/). 
 
@@ -78,7 +78,7 @@ Now we finish it and render the HTML code to see your results.
 
 ```php
 $btPalette->setBodyContents($container);
-$btPalette->render(true); // the argument will echo the result directly.
+$btPalette->render(true); // the argument is for printing out result directly.
 ```
 
 Now switch to browser and key in the URL where you access your web page to see what does happen. There are bunch of beautiful, disciplined and well-formatted html code generated on page, and they are Bootstrap!.
