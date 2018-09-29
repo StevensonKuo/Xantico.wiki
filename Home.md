@@ -91,10 +91,10 @@ If you like it, check more from the docs. Have a nice day!
 Once you followed the instructions to build a jumbotron on your web-page, you might know the most cues about my code. There are still something you have to know:
 
 ## Class diagram
-Here I am not going to show the class diagram of Xantico. But there are only few things you have to remember:
-* Class HtmlTag is the root of every models. It can render all Html tags with giving attributes and inner contents.
-* Class Typography extends HtmlTag. It has most attributes of Bootstrap standards. like contextual colours (success, info, warning etc...).
-* All other models extends Typography, and own they specified attributes and methods. like a Panel model has its head and body attr.. Table has its cell data.
+Here I am not going to show the class diagram of Xantico, there are only few things you have to remember:
+* `<class>`**HtmlTag** is the root of every models. It can render all HTML tags with giving attributes and contents inside.
+* `<class>`**Typography** extends `<class>`**HtmlTag**. It has most attributes of Bootstrap standards. like contextual colors (success, info, warning etc...).
+* All other models extends `<class>`**Typography**, and own they specified attributes and methods. like a `<class>`**Panel** model has its head and body attributes, tables have their cell data.
 
 `<class>`**HtmlTag** <-- inheritance -- `<class>`**Typography** <-- inheritance -- `<class>`**(All of the others)**
 
@@ -163,7 +163,7 @@ $icon = new Icon("ok");
 $row->setColumns (array ("text" => $icon, "width" => array ("col-xs-12", "col-md-6")));
 ```
 
-There is one `grid` attribute in `<class>`**Typography**. Once you set it as a integer, Xantico also helps you to add the grid style in html. (6 to .col-md-6)
+There is one attribute `grid` in `<class>`**Typography**. Once you give it an integer, it also helps you to add the grid style in html. (6 to .col-md-6)
 
 ```php
 $div = new Typography("div");
@@ -171,7 +171,7 @@ $div->setGrid(6); // <-- adds .col-md-6 to attribute class of the div tag.
 ```
 
 ### Typography
-All basic components of Bootstrap are here, and the most basic Xantico class I made it also named `<class>`**Typography**. To put a headline like this way:
+All basic components of Bootstrap are here, and the most basic Xantico class I made it named `<class>`**Typography** also. To put a headline like this way:
 
 ```php
 $h1 = new Typography("h1", array("innerText" => "h1. Bootstrap heading"));
@@ -187,7 +187,7 @@ $row2 = new Typography(":row"); // <-- div is the default tag.
 Actually, string after **:** will be passed to attribute **class** of a HTML tag.
 
 ### Code
-`<class>`**Code** makes a block of highlighted programming language. As we using PHP, this is the sample:
+`<class>`**Code** makes a block of highlighted programming language. As using PHP, this is a sample:
 
 ```php
 $code = new Code("<?php phpinfo(); ?>"); // don't forget the php beginning/ending tag <?php ?>.
