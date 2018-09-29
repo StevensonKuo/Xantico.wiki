@@ -143,27 +143,42 @@ I have write a clone method in class HtmlTag, in order to make sure all inner el
 
 
 # Documents
+## Basic CSS
+### Grid System
+I suppose you already know it a lot once you started your Bootstrap trip. It's not really cool to say too much here.
 
-## Grid System
-I am going to ignore it. I suppose you already know it alot. and it's not really cool to say too much here.
+There is no well-posed, alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. That's what we do in Xantico also, use <class>Row create a div model and tell it the grids. 
 
-There is no alternative way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. that's what we do in Xantico also, create a div model (use Typography), and give it grids.
-
-That's how we specify grids for a model:
-
-```php
-$div = new Typography("div:col-sm-4");
-$div->setInnerElements($yourModel);
-```
-
-Then put your grid div into a row. the same as Bootstrap does again (if the Typography model you gonna create is a div html tag, you can skip typing "div"):
+That's how we specify the number of columns in one row:
 
 ```php
-$row = new Typography(":row"); // <-- create a div tag with class row
-$row->setInnerElements($div1);
+$row = new Row();
+$row->setColumns (array ("text" => ".col-md-6", "width" => 6), array ("text" => ".col-md-6", "width" => 6)); // setColumns if one alias of setItems in <class>Row.
 ```
 
-It's still verbose in this part, but at least it's easy to understand. Sorry for that, tell me if you got better ideal.
+Default screen size is set to be "md" (medium). If you want to change this default thing, you can assign this by setDefaultScreenSize to what you want. Permitted values are lg, md, sm, xs that you known. However if you need multiple device screen sizes to be supported, you have to give them all as an array in index width. It's still verbose I know, like this: 
+
+```php
+$icon = new Icon("ok");
+$row->setColumns (array ("text" => $icon, "width" => array ("col-xs-12", "col-md-6")));
+```
+
+### Typography
+All basic components of Bootstrap are here, and most basic Xantico module also named <class>Typography. To put a headline like this way:
+
+```php
+$h1 = new Typography("h1", array("innerText" => "h1. Bootstrap heading"));
+```
+
+The first argument of `<class>`**Typography** is the tag name of this Bootstrap component. Like we usually use a div tag to generate one row, beside of `<class>`**Row**, you can also generate one row by this way:
+
+```php
+$row2 = new Typography("div:row");
+$row2 = new Typography(":row"); // <-- div is the default tag.
+```
+
+Actually, string after > : will be passed to attribute **class** of a html tag.
+
 
 ## Components
 This is what the coolest part.
@@ -507,11 +522,6 @@ $panel->setHeading("Panel title")
 ### Progress Bars
 ...
 
-### Tables
-...
-
-### Typography
-...
 
 ### Video:
 Basically it uses HTML 5 feature, exactly it isn't a Bootstrap model... 
