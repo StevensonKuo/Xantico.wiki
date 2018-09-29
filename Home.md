@@ -1,7 +1,10 @@
 # Welcome to the Xantico wiki!
 
 ## Demo
-Please check here: [Xantico at yhvh.tw](http://xantico.yhvh.tw/xantico-bt/). 
+Please check the demo pages: 
+[Basic CSS](http://xantico.yhvh.tw/xantico-bt/). 
+[Components](http://xantico.yhvh.tw/xantico-bt/index.php?page=components). 
+[Bootstrap theme](http://xantico.yhvh.tw/xantico-bt/index.php?page=theme). 
 
 This page is all the same with a demo page on Bootstrap official website. The worth part is to have a chance looking at html source code.
 
