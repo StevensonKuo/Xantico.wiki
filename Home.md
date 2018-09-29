@@ -171,7 +171,7 @@ $div->setGrid(6); // <-- adds .col-md-6 to attribute class of the div tag.
 ```
 
 ### Typography
-All basic components of Bootstrap are here, and most basic Xantico classes also named `<class>`**Typography**. To put a headline like this way:
+All basic components of Bootstrap are here, and the most basic Xantico class I made it also named `<class>`**Typography**. To put a headline like this way:
 
 ```php
 $h1 = new Typography("h1", array("innerText" => "h1. Bootstrap heading"));
