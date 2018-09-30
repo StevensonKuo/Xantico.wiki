@@ -235,7 +235,7 @@ $table2->setIsStrpied();
 $table2->setWithHoverState();
 ```
 
-Another important function of Bootstrap is that makes table responsive to screen size. Once you set your table to responsive (setIsResponsive), Xantico sets the tag who encloses it with table-responsive class. You don't need to add that class it's parent tag by yourself. Responsive table will show a horizontal scroll bar under table block.
+Another important function of Bootstrap is that makes table responsive to screen size. Once you set your table to be responsive (setIsResponsive), Xantico sets the tag who encloses it with `table-responsive` class. You don't need to add that class it's parent tag by yourself. Responsive table will show a horizontal scroll bar under table block once it overflowed.
 
 ```php
 $table3 = new Table ();
@@ -245,9 +245,9 @@ $table3->setIsResponsive();
 ### Forms.
 It's a huge section for Xantico, also in Bootstrap. Classes about Forms are `<class>`Form, `<class>`**Input**, `<class>`**Select**, `<class>`**Textarea** and sometimes `<class>`**Button**. We going to explain how you use them together.
 
-First at all there are 4 types of a form. They show different layout of your form. They are **inline**, **horizontal** and **navbar** forms, plus one default style. 
+First at all there are 4 types of a form. They show different layout. They are **inline**, **horizontal** and **navbar** forms, plus one default style. 
 
-In a default form look, inputs width will fit the form, and show caption above it, help text under line. And in a inline form. it shows no caption and help text, inputs width also shorter to let more inputs possible to be within one line. A navbar form do things similar to inline form, with necessary CSS decorated.
+In a default form look, inputs width will fit the form, and show caption above it, help text under line. And in a inline form. it shows no caption and help text, inputs width also shorter to let more inputs possible to be within one line. A navbar form do things similar to inline form, with necessary CSS decorating.
 
 In a horizontal form, caption text will occupy fix ratio of one row, depends on the grid system, and let input to share the left part of one row. you can set the ratio between caption and inputs, the default ratio is 3:9.
 
@@ -287,10 +287,10 @@ If you need to put more then one input within a row, you have to use grid system
 $inputCity = new Input ();
 $inputCity->setCaption("City")->setName("inputCity");
 $selectState = new Select();
-$selectState->setOptions(array ("Choose...", "..."))->setName("inputState")->setCaption("State");
+$selectState->setName("inputState")->setCaption("State")
+    ->setOptions(array ("Choose...", "..."));
 $inputZip = new Input();
-$inputZip->setCaption("Zip")
-->setName("inputZip");
+$inputZip->setCaption("Zip")->setName("inputZip");
 $formRow3 = new Row();
 $formRow3->setItems(array (
     array ("text" => $inputCity, "width" => 6),
