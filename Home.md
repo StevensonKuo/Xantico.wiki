@@ -201,7 +201,7 @@ $codeSection = new HtmlTag("p");
 $codeSection->setInnerHtml("For example, $codeInline should be wrapped as inline.");
 ```
 
-___What `setInnerHtml` different from `setInnerText` is that it will not parse HTML tag as entities. Use it in such situation.___
+___Note: What `setInnerHtml` different from `setInnerText` is that it will not parse HTML tag as entities. Use it in such situation.___
 
 ### Tables
 As you can tell, we set table cells via arrays. More accurately, arrays of arrays. The first level of arrays points to table rows (tr), and the secondary level points to cells (td). You make a table by this way:
@@ -223,7 +223,7 @@ $table->setCells (array (
     array (3, 4, 5) 
 ));
 ```
-___In colspan/rowspan situation, you just input what you got in arrays. you don't need to put placeholders in cells merged.___
+___Note: In colspan/rowspan situation, you just input what you got in arrays. you don't need to put placeholders in cells merged.___
 
 There are several styles for a table. They are **bordered**, **condensed** and **striped**. There is also hover effect you can specify to your table (highlights where your pointer is). They make your table looks different:
 
@@ -302,9 +302,9 @@ $form3->appendItems($formRow3);
 
 Required input is a problem before Bootstrap. That time you set your input be required, you have to do a lot of Javascript jobs. However, after HTML5, there are browser default validation function. you could just set your input tag with **required** attribute (via `setIsRequired` in Xantico). However I decided to preserve the validation scripts that you may to more customize to your form. 
 
-An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, There are some Javascripts automatically inserted into the script tag in the bottom part of HTML.
+An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, There are some Javascripts code automatically inserted into a script tag in bottom of your HTML.
 
-___Cause Input::$FORM_VALIDATION_METHOD is a static variables, you could not have a form with browser validation form and a jquery validation form at the same time, you have them globally.___
+___Note: Cause Input::$FORM_VALIDATION_METHOD is a static variables, you could not have a form with browser validation form and a jquery validation form at the same time, you have them globally.___
 
 This function is very important for Xantico for future when more Javascript controlled plugins joining. You don't need to write scripts by your self (if you just initialize them). And all your customize scripts via `setJQuery` would be gathered automatically and show up in script tag.
 
