@@ -239,7 +239,7 @@ $table3 = new Table ();
 $table3->setIsResponsive();
 ```
 
-### Forms.
+### Forms
 It's a huge section for Xantico, also in Bootstrap. Classes about Forms are `<class>`Form, `<class>`**Input**, `<class>`**Select**, `<class>`**Textarea** and sometimes `<class>`**Button**. We going to explain how you use them together.
 
 First at all there are 4 types of a form. They show different layout. They are **inline**, **horizontal** and **navbar** forms, plus one default style. 
@@ -344,7 +344,7 @@ $inputSuccess->setCaption("Input with success")
 ...
 ```
 
-### Button
+### Buttons
 Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
 
 ```php
