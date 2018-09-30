@@ -315,15 +315,37 @@ $inputName = new Input();
 $inputName->setName("username")->setIsRequired();
 $inputPwd = new Input("password");
 $inputPwd->setName("password")->setIsRequired();
-$form->setInnerElements (array ($inputName, $inputPwd));
-$form->setFormAction (); // magic function, auto-gerenating a submit button with default style.
+$form4->setInnerElements (array ($inputName, $inputPwd));
+$form4->setFormAction (); // magic function, auto-gerenating a submit button with default style.
 ```
 
 ```jquery
-
+$("#form4").validate({
+    "rules":{
+        "inputCity":{"required":true},
+        "inputZip":{"required":true}
+    },
+    "messages":{
+        "inputCity":{"required":"This field is required."},
+        "inputZip":{"required":"This field is required."}
+    }
+}); // #form323 shall be in your case, and they shall not be formatted in your code.
 ```
 
 Once you render this form, you can see some validation scripts under main HTML part. At the same time Xantico helps you to include JQuery library what it needs. Again you don't need to include those libraries by yourself. It's very useful once you have a bunch of plugins which have their own script files waiting you to load in your page.
+
+One word more about the magic function: setFormAction. This will create a default submit button for you if you don't specify any other else to it. I suppose you might put more buttons like reset, history back etc... Once you set anything to form action, the default submit button will not be created.
+
+About server side validation states, you shall use `setHasFeedback` and `setValidationState` to controll them. Those inputs will be decorated by Bootstrap common contextual color. A pity thing is that JQuery form validation doesn't supports those states. You might apply them by yourself.
+
+```php
+...
+$inputSuccess = new Input();
+$inputSuccess->setCaption("Input with success")
+->setValidationState("success")->setName("inputSuccess1")
+->setHelp("A block of help text that breaks onto a new line and may extend beyond one line.");
+...
+```
 
 ## Components
 This is what the coolest part.
