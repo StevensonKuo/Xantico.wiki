@@ -156,14 +156,14 @@ $row = new Row();
 $row->setColumns (array ("text" => ".col-md-6", "width" => 6), array ("text" => ".col-md-6", "width" => 6)); // setColumns if one alias of setItems in <class>Row.
 ```
 
-Default screen size is set to be "md" (medium). If you want to change this default thing, you can assign this by `setDefaultScreenSize` to what you want. Permitted values are lg, md, sm, xs that you known. However if you need multiple device screen sizes to be supported, you have to give them all as an array in index width. It's still verbose I know, like this: 
+Default screen size is set to be "md" (medium). If you want to change this default thing, you can assign new size by `setDefaultScreenSize`. Permitted values are **lg**, **md**, **sm**, **xs** that you known. However if you need multiple device screen sizes to be supported, you have to give them all in an array to index `width`. It still inevitably to be verbose. 
 
 ```php
 $icon = new Icon("ok");
 $row->setColumns (array ("text" => $icon, "width" => array ("col-xs-12", "col-md-6")));
 ```
 
-There is one attribute `grid` in `<class>`**Typography**. Once you give it an integer, it also helps you to add the grid style in html. (6 to .col-md-6)
+There is one attribute `grid` in `<class>`**Typography**. Once you give it an integer, it also helps you to add the grid style in html (6 to .col-md-6).
 
 ```php
 $div = new Typography("div");
@@ -204,7 +204,101 @@ $codeSection->setInnerHtml("For example, $codeInline should be wrapped as inline
 ___What `setInnerHtml` different from `setInnerText` is that it will not parse HTML tag as entities. Use it in such situation.___
 
 ### Tables
+As you can tell, we set table cells via arrays. More accurately, arrays of arrays. The first level of arrays points to table rows (tr), and the secondary level points to cells (td). You make a table by this way:
+
+```php
+$table = new Table ();
+$table->setCells (array (
+    array (1, 2), 
+    array (3, 4) 
+));
+```
+
+However, tables are not so easy, sometimes you specify width or column spans to those cells, and furthermore, Xantico supports that you give them a contextual color:
+
+```php
+$table = new Table ();
+$table->setCells (array (
+    "context" => "success", "td" => array (1, array ("text" => 2, "colspan" => 2)), 
+    array (3, 4, 5) 
+));
+```
+___In colspan/rowspan situation, you just input what you got in arrays. you don't need to put placeholders in cells merged.___
+
+There are several styles for a table. They are **bordered**, **condensed** and **striped**. There is also hover effect you can specify to your table (highlights where your pointer is). They make your table looks different:
+
+```php
+$table2 = new Table ();
+$table2->setIsBordered();
+$table2->setIsCondensed();
+$table2->setIsStrpied();
+$table2->setWithHoverState();
+```
+
+Another important function of Bootstrap is that makes table responsive to screen size. Once you set your table to responsive (setIsResponsive), Xantico sets the tag who encloses it with table-responsive class. You don't need to add that class it's parent tag by yourself. Responsive table will show a horizontal scroll bar under table block.
+
+```php
+$table3 = new Table ();
+$table3->setIsResponsive();
+```
+
+### Forms.
+It's a huge section for Xantico, also in Bootstrap. Classes about Forms are `<class>`Form, `<class>`**Input**, `<class>`**Select**, `<class>`**Textarea** and sometimes `<class>`**Button**. We going to explain how you use them together.
+
+First at all there are 4 types of a form. They show different layout of your form. They are **inline**, **horizontal** and **navbar** forms, plus one default style. 
+
+In a default form look, inputs width will fit the form, and show caption above it, help text under line. And in a inline form. it shows no caption and help text, inputs width also shorter to let more inputs possible to be within one line. A navbar form do things similar to inline form, with necessary CSS decorated.
+
+In a horizontal form, caption text will occupy fix ratio of one row, depends on the grid system, and let input to share the left part of one row. you can set the ratio between caption and inputs, the default ratio is 3:9.
+
+To create an form, with some usual arguments, you do like this:
+```php
+$form = new Form ();
+$form->setMethod("post");
+$form->setAction("yourAction.php");
+$form->setFormType("inline");
+```
+
+Once you also create your inputs - text, password, email, radio - put them into your form via `setInnerElements`:
+
+```php
+$inputName = new Input();
+$inputName->setName("username"); // for tag name attribute. about how you catch this input in back-end.
+$inputPwd = new Input("password");
+$inputPwd->setName("password");
+$form->setInnerElements (array ($inputName, $inputPwd));
+```
+
+Input radios, checkboxes and selects need options. Set them via array. and there are also setters for you to specify disabled and checked ones.
+
+```php
+$radio = new Input("radio");
+$radio->setOptions (array (1, 2, 3, 4, 5));
+$radio->setActive (0); // for checked item, set them by index, start from 0.
+$radio->setDisabled (array (1, 2)); // by index also, and an array input will disable multiple items.
+```
+
+Checkboxes and selects have almost the same behaviors. 
+
+If you need to put more then one input within a row, you have to use grid system inside of a form. That will be easy to accomplish by that you create a row model at first, then put your inputs inside it, with specify width, then put the row model into a form. Here is the example:
+
+```php
 ...
+$inputCity = new Input ();
+$inputCity->setCaption("City")->setName("inputCity");
+$selectState = new Select();
+$selectState->setOptions(array ("Choose...", "..."))->setName("inputState")->setCaption("State");
+$inputZip = new Input();
+$inputZip->setCaption("Zip")
+->setName("inputZip");
+$formRow3 = new Row();
+$formRow3->setItems(array (
+    array ("text" => $inputCity, "width" => 6),
+    array ("text" => $selectState, "width" => 4),
+    array ("text" => $inputZip, "width" => 2)
+));
+$form3->appendItems($formRow3);
+```
 
 
 ## Components
