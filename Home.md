@@ -101,7 +101,6 @@ Here I am not going to show the class diagram of Xantico, there are only few thi
 finished.
 
 ## More things you have to know
-### 1.
 If you put Xantico classes and text inside of another class at the same time (both `setInnerElements` and `setText` be called), Xantico will show text before inner elements. However you can directly set text as an inner element in your own order.
 
 ```php
@@ -110,7 +109,6 @@ $anotherHtml->setInnerElements ([$htmltag, "some text", $anotherHtmlTag])
 
 This is Okay.
 
-### 2.
 Most setters of array type attributes are converting parameters into an array automatically. They are `setCustomClass`, `setCustomStyle`, `setAttrs` etc... And they all have appending methods (`appendCustomClass`, `appendCustomStyle` etc...).
 
 Single variable, an array or multiple arguments are all acceptable for array setters:
@@ -126,7 +124,6 @@ $htmltag->setInnerElements([$inner1, $inner2]); // regular usage.
 
 They are the same thing. and the same behaviour to `setItems`/`setAttrs` etc... 
 
-### 3.
 The first arugment of most Xantico classes will consider to be inner text of specify type of it. The secondary arugment in most models will pass values to class attrbutes. And the 3rd argument will pass values to html attributes. This is one way you can quick setup a model.
 
 ```php
@@ -147,7 +144,7 @@ I have write a clone method in `<class>`**HtmlTag**, in order to make sure all i
 ### Grid System
 I suppose you already know it a lot once you started your Bootstrap trip. It's not really cool to say too much here.
 
-There is no well-posed way to approach grid system. in Bootstrap, you start a div tag, and write grids in class. That's what we do in Xantico also, use `<class>`**Row** create a div model and tell it the grids. 
+There is no well-posed way to approach grid system. in Bootstrap, you start a `<div>` tag, and write grids in class. That's what we do in Xantico also, use `<class>`**Row** create a div model and tell it the grids. 
 
 That's how we specify the number of columns in one row:
 
@@ -302,9 +299,9 @@ $form3->appendItems($formRow3);
 
 Required input is a problem before Bootstrap. That time you set your input be required, you have to do a lot of Javascript jobs. However, after HTML5, there are browser default validation function. you could just set your input tag with **required** attribute (via `setIsRequired` in Xantico). However I decided to preserve the validation scripts that you may to more customize to your form. 
 
-An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, There are some Javascripts code automatically inserted into a script tag in bottom of your HTML.
+An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, There are some Javascripts code automatically inserted into a `<script>` tag in bottom of your HTML.
 
-___Note: Cause Input::$FORM_VALIDATION_METHOD is a static variables, you could not have a form with browser validation form and a jquery validation form at the same time, you have them globally.___
+___Note: Cause Input::$FORM_VALIDATION_METHOD is a static variable, you could not have a form with browser validation form and a jquery validation form at the same time, you have them globally.___
 
 This function is very important for Xantico for future when more Javascript controlled plugins joining. You don't need to write scripts by your self (if you just initialize them). And all your customize scripts via `setJQuery` would be gathered automatically and show up in script tag.
 
@@ -319,7 +316,7 @@ $form4->setInnerElements (array ($inputName, $inputPwd));
 $form4->setFormAction (); // magic function, auto-gerenating a submit button with default style.
 ```
 
-```jquery
+```js
 $("#form4").validate({
     "rules":{
         "inputCity":{"required":true},
@@ -329,7 +326,7 @@ $("#form4").validate({
         "inputCity":{"required":"This field is required."},
         "inputZip":{"required":"This field is required."}
     }
-}); // #form323 shall be in your case, and they shall not be formatted in your code.
+}); // #form4 shall be in your case, and they shall not be formatted in your code.
 ```
 
 Once you render this form, you can see some validation scripts under main HTML part. At the same time Xantico helps you to include JQuery library what it needs. Again you don't need to include those libraries by yourself. It's very useful once you have a bunch of plugins which have their own script files waiting you to load in your page.
@@ -346,6 +343,55 @@ $inputSuccess->setCaption("Input with success")
 ->setHelp("A block of help text that breaks onto a new line and may extend beyond one line.");
 ...
 ```
+
+### Button
+Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
+
+```php
+$btn = new Button();
+```
+
+Nothing different. Most time we specify a contextual color to a Xantico model by the same way:
+
+```php
+$btn->setContext('success');
+```
+
+And there are 4 sizes for buttons (**lg**, default, **sm** and **xs**):
+
+```php
+$btn->setSize(5); // 5 to btn-lg, whatever 1 is not used yet. some personal Bootstrap themes use it.
+$btn->setSize("lg");
+$btn->setSizeLg();
+```
+
+There are also block style for buttons. Use them by this way:
+
+```php
+$btn->setIsBlock();
+```
+
+They could be exist at same time (A block button with success contextual color). Use `setIsDisabled` to make button unable to be clicked. and Use `setUrl` to transfer to an Url after you click it.
+
+```php
+$btn->setUrl("http://github.com");
+```
+
+About button groups, button toolbars and even dropdown button will be discussed in Components chapter.
+
+___Note: setUrl will make Button model to generate an `<a>` tag instead of a button tag. Some model behaviors will change.___
+
+### Images
+Create a thumbnail is nothing big. Specify a image type (they are **rounded**, **circle** and **thumbnail**) to class when you initialize it. It's the all things we have to do.
+
+```php
+$thumbnail = new Image("thumbnail");
+$thumbnail->setSource("holder.js")->setWidth(140)->setHeight(140);
+``` 
+
+___Note: Again, you shall replace holder.js with your own picture path.___
+
+Future work of `<class>`**Image** might support gallery and avatar usage that usually seen in Bootstrap themes. Don't tuned.
 
 ## Components
 This is what the coolest part.
@@ -434,39 +480,6 @@ $bc->setActiveIndex(2); // remember a index always starts at zero (0).
 
 I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
 
-### Button
-Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
-
-```php
-$btn = new Button();
-```
-
-Nothing different. Most time we specify a color scene to Bootstrap component by the same way:
-
-```php
-$btn->setColorSet('success');
-```
-
-And there are 4 sizes for buttons:
-
-```php
-$btn->setSize(5); // 5 == btn-lg, whatever 1 is not used by Bootstrap. some personal Bootstrap themes use it.
-```
-
-There are also online or block style for buttons. Use them by this way:
-
-```php
-$btn->setIsOutline();
-$btn->setIsBlock();
-```
-
-They could be exist at same time (A outline, block button, with success color scene). Use setIsDisabled to make button unable to be clicked. and Use setUrl to transfer to an Url after you click it.
-
-```php
-$btn->setUrl("http://github.com");
-```
-
-___Note: setUrl will make Button model to generate an a tag instead of a button tag. Some model behaviours will change.___
 
 ### Carousel
 Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
@@ -559,20 +572,6 @@ To put a icon inside of button, it's barrier free:
 ```php
 $btn->setInnerElement(["Save", new Icon("floppy-disk")]);
 ```
-
-### Images
-A image element in Bootstrap may be called a thumbnail or something else up to the purpose. I decide to name this Image to deal all issues we using img tags in HTML. 
-
-Create a thumbnail is nothing big. Specify thumbnail to class when you initialize it is the all things we have to do.
-
-```php
-$thumbnail = new Image("thumbnail");
-$thumbnail->setSource("holder.js");
-``` 
-
-___Note: Again, you shall replace holder.js with your own picture path.___
-
-Future work Image model might be to support gallery and avatar effects that usually seen in Bootstrap. Don't tuned.
 
 ### Input
 (The same as Form model. Suppose they will be done together in coming verison.)
