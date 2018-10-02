@@ -457,7 +457,7 @@ $nvb->setItems(array (
     // more navbar items ...
     $innerDropdown 
 );
-```php
+```
 
 ### Button groups
 To make buttons grouped, you use <class>ButtonGroup:
