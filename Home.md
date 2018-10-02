@@ -437,7 +437,7 @@ $dd->setItems(array (
 );
 ```
 
-There is one Droplet set to be head, and another set to be seperator. check their appereances on browser. 
+There is one item set to be head, and another set to be seperator. check their appereances on browser. 
 
 With a dropup effect:
 
