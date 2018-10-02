@@ -445,7 +445,7 @@ With a dropup effect:
 $dd->setType("dropup");
 ```
 
-Dropdown menu combines a part of Button model and a list model (ul), which are enclosed by a <button> tag as parent. But I realize some dropdown models may be put into anywhere, like <li> tag be in an `<class>`**Nav**. To avoid to make a residual <button> tag inside where it is, you can separately call the button or the menu by getters of `<class>`**Dropdown**.
+Dropdown menu combines a part of Button model and a list model (ul), which are enclosed by a <button> tag as parent. But I realize some dropdown models may be put into anywhere, like li tags be in an `<class>`**Nav**. To avoid to make a residual <button> tag inside where it is, you can separately call the button or the menu by getters of `<class>`**Dropdown**.
 
 ```php
 $nvb = new Navbar();
