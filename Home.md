@@ -658,7 +658,7 @@ $pageHeader->setSubText("Subtext for header");
 ```
 
 ### Thumbnails
-A thumbnail is one type of `<class>`**Image**. You can prefer image models usage for thumbnail models. However a image model set with Caption, Xantico supposes to do some custom contents.
+A thumbnail is one type of `<class>`**Image**. You can refer image models usage for thumbnail models. However a image model set with Caption, Xantico supposes to do some custom contents.
 
 ```php
 $tn2 = new Image();
