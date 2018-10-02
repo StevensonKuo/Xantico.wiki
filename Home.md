@@ -616,6 +616,62 @@ $pagi3->setQueryString(["search" => "123", "orderby" => "username"]);
 Pagination::$PAGE_PARAM_NAME = "page"; // the pager name in query string will be indexed by "page"
 ```
 
+
+### Labels
+Actually `<class>`**Label** in Xantico re-uses Badge class. You can build a label by `<class>`**Badge** model instead:
+
+```php
+$lbl = (new Badge("A Label"))->setType("label");
+$lbl = new Label("A Label");  // They are the same thing.
+```
+
+That's because badges are really look similar to labels. I was confused between them for a while. I think it's not a big thing you are confused too.
+
+About the size problem of labels, you operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...). So it doesn't has `setSize` methods.
+
+### Badges
+To initial a Badge model with text, you do this:
+
+```php
+$badge = new Badge("42");
+```
+
+Usually we put badges inside of buttons, table cells or anchor tags. This is how you do:
+
+```php
+...
+$a = new Typography("a");
+$a->setInnerElements(array ("Inbox", $badge));
+```
+
+### Jumbotron
+(See the tutorial part.)
+
+One thing I going to notice that text put inside of body contents will be explode by new line character (\n), then each new line will be enclosed by tag `<p>`. If you don't want Xantico to do this for you, you put models inside of it via `setInnerElements` by yourself.
+
+### Page Header
+Bootstrap version header tag. You can have some sub-text next to the headline.
+
+```php
+$pageHeader = new PageHeader("Example page header");
+$pageHeader->setSubText("Subtext for header");
+```
+
+### Thumbnails
+A thumbnail is one type of `<class>`**Image**. You can prefer image models usage for thumbnail models. However a image model set with Caption, Xantico supposes to do some custom contents.
+
+```php
+$tn2 = new Image();
+$tn2->setSource("holder.js")->setWidth("100%")->setHeight("200")
+->setAttrs(array ("data-holder-rendered" => "true"))->setAlt("100%x200");
+$captionH3 = new HtmlTag("h3");
+$captionH3->setText("Thumbnail label");
+$captionText = new HtmlTag("p");
+$captionText->setText("Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id elit non mi porta gravida at eget metus. Nullam id dolor id nibh ultricies vehicula ut id elit.");
+$captionBtns = new HtmlTag("p");
+$tn2->setCaption(array($captionH3, $captionText)); // once caption be set, you can customize more contents.
+```
+
 ### Alerts
 Initialize a Alert model:
 
@@ -623,10 +679,10 @@ Initialize a Alert model:
 $alert = new Alert();
 ```
 
-Give it scene:
+Give it a contextual color:
 
 ```php
-$alert->setColorSet("success");
+$alert->setContext("success");
 ```
 
 Give text:
@@ -647,60 +703,11 @@ To be with a close button on right-top corner:
 $alert->withCloseButton();
 ```
 
-### Badges
-Initalize a Badge model, with text you show by it:
+### Progress Bars
+...
 
-```php
-$badge = new Badge("42");
-```
-
-Usually we put badges inside button, table cell or an anchor tag. You can do it like this:
-
-```php
-$a = new Typography("a");
-$a->setInnerElements(array ("Inbox", $badge));
-```
-
-### Carousel
-Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
-
-```php
-$caro = new Carousel();
-```
-
-```php
-$caro->setItems(array (
-    new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
-    new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
-    new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
-));
-```
-
-Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
-
-___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.___
-
-Carousel model could be with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
-
-```php
-$caro->setWithIndicator(false);
-$caro->setWithControl(false);
-```
-
-### Jumbotron
-(See the Start part.)
-
-### Labels
-Indeed Label model re-uses Badge class. You can build a label by Badge model instead:
-
-```php
-$lbl = (new Badge("A Label"))->setType("label");
-$lbl = new Label("A Label");  // <-- inside Label constructor, exactly I call a badge model ... lol
-```
-
-However badges are really look similar to labels. I think it's not a big thing you are confused they both like me.
-
-About the size problem of labels, they operate by header tag (&lt;h1&gt;, &lt;h2&gt; etc...) on Bootstrap official demo webpage. So Label model doesn't has setSize (getSize) methods.
+### Media
+...
 
 ### List Group
 There are two kind of list groups, one is with anchor tag and another is without. To build list group is easy as like dropdown menus or navis we will mention below.
@@ -746,8 +753,32 @@ $panel->setHeading("Panel title")
     ->setColorSet("default");
 ```
 
-### Progress Bars
-...
+
+### Carousel
+Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
+
+```php
+$caro = new Carousel();
+```
+
+```php
+$caro->setItems(array (
+    new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
+    new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
+    new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
+));
+```
+
+Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
+
+___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.___
+
+Carousel model could be with indicators (small spots below) and Next/Previous controls in default. However you could choice to shutdown them:
+
+```php
+$caro->setWithIndicator(false);
+$caro->setWithControl(false);
+```
 
 
 ### Video:
