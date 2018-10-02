@@ -190,9 +190,10 @@ Actually, string after **:** will be passed to attribute **class** of a HTML tag
 $code = new Code("<?php phpinfo(); ?>"); // don't forget the php beginning/ending tag <?php ?>.
 ```
 
-If you only wish to create a inline code piece, `<class>`**HtmlTag** helps you. `<class>`**Code** just does too much things.
+If you only wish to create a inline code piece, `<class>`**HtmlTag** helps you. `<class>`**Code** just does too many things.
 
 ```php
+$codeInline = new Typography("code");
 $codeInline->setInnerText("<section>");
 $codeSection = new HtmlTag("p");
 $codeSection->setInnerHtml("For example, $codeInline should be wrapped as inline.");
@@ -220,7 +221,7 @@ $table->setCells (array (
     array (3, 4, 5) 
 ));
 ```
-___Note: In colspan/rowspan situation, you just input what you got in arrays. you don't need to put placeholders in cells merged.___
+___Note: Once you set colspan/rowspan to merge your table cells, you just input what you got in arrays. you don't need to put placeholders in cells merged.___
 
 There are several styles for a table. They are **bordered**, **condensed** and **striped**. There is also hover effect you can specify to your table (highlights where your pointer is). They make your table looks different:
 
@@ -256,7 +257,7 @@ $form->setAction("yourAction.php");
 $form->setFormType("inline");
 ```
 
-Once you also create your inputs - text, password, email, radio - put them into your form via `setInnerElements`:
+Once your inputs are created - text, password, email, radio - put them into your form via `setInnerElements`:
 
 ```php
 $inputName = new Input();
@@ -299,11 +300,11 @@ $form3->appendItems($formRow3);
 
 Required input is a problem before Bootstrap. That time you set your input be required, you have to do a lot of Javascript jobs. However, after HTML5, there are browser default validation function. you could just set your input tag with **required** attribute (via `setIsRequired` in Xantico). However I decided to preserve the validation scripts that you may to more customize to your form. 
 
-An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, There are some Javascripts code automatically inserted into a `<script>` tag in bottom of your HTML.
+An JQuery validation is default to Xantico, you could define it to "**browser**" via Input::$FORM_VALIDATION_METHOD to back to browser validation. However jquery validation shows an important function of Xantico - Javascript gathering and auto-generating. Once you set any input into required, The necessary Javascripts code will automatically insert into a `<script>` tag in bottom of your HTML.
 
-___Note: Cause Input::$FORM_VALIDATION_METHOD is a static variable, you could not have a form with browser validation form and a jquery validation form at the same time, you have them globally.___
+___Note: Cause Input::$FORM_VALIDATION_METHOD is a static variable, you could not have a form with browser validation form and another jquery validation form at the same time, you have them globally.___
 
-This function is very important for Xantico for future when more Javascript controlled plugins joining. You don't need to write scripts by your self (if you just initialize them). And all your customize scripts via `setJQuery` would be gathered automatically and show up in script tag.
+This function is very important to Xantico for future when more Javascript controlled plugins joining. You don't need to write scripts by your self (if you just initialize them). And all your customize scripts via `setJQuery` would be gathered automatically and show up in script tag.
 
 We back to see how our form validation work. we define a couple of inputs we want them to be validated:
 
@@ -348,7 +349,7 @@ $inputSuccess->setCaption("Input with success")
 Buttons are the most graceful part of Bootstrap. To initialize a Button like this:
 
 ```php
-$btn = new Button();
+$btn = new Button("Submit");
 ```
 
 Nothing different. Most time we specify a contextual color to a Xantico model by the same way:
@@ -382,7 +383,7 @@ About button groups, button toolbars and even dropdown button will be discussed 
 ___Note: setUrl will make Button model to generate an `<a>` tag instead of a button tag. Some model behaviors will change.___
 
 ### Images
-Create a thumbnail is nothing big. Specify a image type (they are **rounded**, **circle** and **thumbnail**) to class when you initialize it. It's the all things we have to do.
+To create a image model is nothing big. Specify a image type (they are **rounded**, **circle** and **thumbnail**) to class when you initialize it. It's the all things we have to do.
 
 ```php
 $thumbnail = new Image("thumbnail");
@@ -395,6 +396,225 @@ Future work of `<class>`**Image** might support gallery and avatar usage that us
 
 ## Components
 This is what the coolest part.
+
+### Icons
+Icons are another bright feature about Bootstrap. We initialize an Icon model with a name:
+
+```php
+$icon = new Icon("asterisk");
+```
+
+The name you given must be valid. Bootstrap included Glphyicons font by default. check icons here: [Glphyicons](https://getbootstrap.com/docs/3.3/components/#glyphicons).
+
+If you want to use another font icon set, you have to includes that font in your personal CSS like font-awesome (fa). Mostly a Bootstrap theme has it's own icon set. to change the icon set, you can do this way:
+
+```php
+$icon->setIconSet("glyphicon"); // It's the default font set, you don't need to call it if you are using Glyphicons excally.
+```
+
+To put a icon inside of a button, it's barrier free:
+
+```php
+$btn->setInnerElement(["Save", new Icon("floppy-disk")]); // Change the order when you want the icon be front of text.
+```
+### Dropdowns
+To initialize a Dropdown menu:
+
+```php
+$dpm = new Dropdown();
+```
+
+To give it items (they may be disabled, activated, heading and separators):
+
+```php
+$dd->setItems(array (
+    array ("text" => "Action", "url" => "#", "active" => true),
+    array ("text" => "Another action", "url" => "#"), 
+    array ("text" => "Something else here", "url" => "#"),
+    array ("separator" => true),
+    array ("text" => "Nav header", "head" => true),
+    array ("text" => "Seperated link", "url" => "#") 
+);
+```
+
+There is one Droplet set to be head, and another set to be seperator. check their appereances on browser. 
+
+With a dropup effect:
+
+```php
+$dd->setType("dropup");
+```
+
+Dropdown menu combines a part of Button model and a list model (<ul>), which are enclosed by another <button> tag. But I realize some dropdown model may be put into anywhere, like <li> tag in an `<class>`**Nav**. To avoid to make a residual <button> tag inside where it is, you can separately call the button or the menu by getters of `<class>`**Dropdown**.
+
+```php
+$nvb = new Navbar();
+$inlineDropdown = new Dropdown();
+$inlineDropdown->setMode("inline") // Inline mode make dropdown model not be enclosed by button tag.
+->setText("Dropdown")->setItems(array (/* ... */));
+$nvb->setItems(array (
+    // navbar items ...
+    // more navbar items ...
+    $innerDropdown 
+);
+```php
+
+### Button groups
+To make buttons grouped, you use <class>ButtonGroup:
+
+
+```php
+$btnLeft = new Button("Left");
+$btnMid = new Button("Middle");
+$btnRight = new Button("Right");
+$btnGrp = new ButtonGroup();
+$btnGrp->setInnerElements([$btnLeft, $btnMid, $btnRight]);
+```
+
+### Button toolbar
+A button toolbar groups up button groups. Use them as you do in button group. They can be specified size so you don't need to specify size to each buttons inside.
+
+```php
+$btn1 = new Button(1);
+$btn2 = new Button(2);
+$btn3 = new Button(3);
+$btn4 = new Button(4);
+$btn5 = new Button(5);
+$btn6 = new Button(6);
+$btn7 = new Button(7);
+$btn8 = new Button(8);
+$btnGrp1 = new ButtonGroup();
+$btnGrp2 = new ButtonGroup();
+$btnGrp3 = new ButtonGroup();
+$btnGrp1->setInnerElements(array ($btn1, $btn2, $btn3, $btn4));
+$btnGrp2->setInnerElements(array ($btn5, $btn6, $btn7));
+$btnGrp3->setInnerElements($btn8);
+$btnToolbar = new ButtonToolbar();
+$btnToolbar->appendInnerElements($btnGrp1, $btnGrp2, $btnGrp3)->setSizeLg();
+```
+
+### Input groups
+Usually <class>InputGroup is a text input that has addons on it's wings. Addons maybe signs, buttons and other inputs. You setup a input group via `setLeftAddons`/`setRightAddons` beside of regular input setters.
+
+```php
+$inputUserGrp = new InputGroup();
+$inputUserGrp->setPlaceholder("Username")
+->setLeftAddon("@");
+```
+
+Input with an segmented dropdown button:
+```php
+$dropdownAddon = new Dropdown();
+$dropdownAddon->setText("Action")->setItems([/* items... */]);
+$inputGrp2 = new InputGroup();
+$inputGrp2->setLeftAddon($dropdownAddon);
+```
+
+### Navs
+Using a nav is like a much dropdown menu, a list group or a navbar. Indeed inside of a navbar we implement the menu by a `<class>`**Nav** model. to create a nav instance:
+
+```php
+$nav = new Nav();
+``` 
+
+There are also `items`, `activeIndex` and `disabled` attributes. To set items of a nav is like this, text could be more then one Xantico model (via an array):
+
+```php
+$nav->setItems(array (
+    array ("text" => "Home", "url" => "#"),
+    array ("text" => "About", "url" => "#"),
+    array ("text" => "Contact", "url" => "#"),
+    array ("text" => array("Cloud", new Icon("cloud")))
+);
+```
+
+Bootstrap provides two styles (many more) for navs:
+
+```php
+$nav1->setStyle("pills"); // pills and tabs to chosen.
+```
+
+### Navbars
+A navbar is usually that you put on top of page as fixed. and links you want navigate your visitors. To use a `<class>`**navbar** is much the same as `<class>`**Nav** we mentioned. To create a Navbar:
+
+```php
+$navbar = new Navbar();
+```
+
+Besides of lists, there is a header usually be used as a brand of your website. Put it on by this way:
+
+```php
+$navbar->setHeader("Bootstrap theme");
+$navbar->setIsTop(true); // this is how you put it on top fixed. 
+```
+
+Items and activeIndex attributes are also up. Additionally there is a magic button for navbar that once you resize your browser window into narrow width, that button will appear to replace overflowed navs. To activate this button:
+
+```php
+$navbar->setCollapseButton();
+```
+
+It's contents will be set up automatically. And there are also foreground and background style setter for a Navbar:
+
+```php
+$navbar->setStyle("inverse"); // this shows a Navbar as dark style.
+```
+
+### Breadcrumbs
+To initialize a breadcrumb navigation bar is easy:
+
+```php
+$bc = new Breadcrumb();
+```
+
+Breadcrumb absolutely need ... crumbs, I mean, paths. set them via `setItems`:
+
+```php
+...
+$bc->setItems (
+    array ("text" => "Home"), 
+    array ("text" => "Library"), 
+    array ("text" => "Data", "url" => "#")
+);
+```
+
+Xantico consider crumbs shall be with a URL. It will be "#" as default if you don't specifiy it.
+
+Now "Data" is in the 3rd floor. If you are in this level, set it in active:
+
+```php
+$bc->setActiveIndex(2); // An index always starts at zero (0).
+```
+
+I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to attribute `activeIndex`. Once you move your page, just call them to relocate where you are.
+
+### Pagination
+A pagination works also like a list item (nav, list group). It's not a button group. However you don't need to set the items, you just give it pages or how many items you have and how many items per page.
+
+```php
+$pagi = new Pagination();
+$pagi->setPages(5);
+// or
+$page->setRecordsPerPage(10);
+$page->setTotalRecords(48); // once both attributes recordsPerPage and pages be set, pages will be in high priority.
+```
+
+There is indicator mode for `<class>`**Pagination**. It will show a button for going backward and another for forward only.
+
+```php
+$pagi2 = new Pagination();
+$pagi2->setPages(10)->setMode("pager"); // or aligned-pager
+```
+
+___Note: It will still be a problem if your pages are over 100+ because a pagination will list all pages inside of it. There is no function to ​show something like ellipsis for it.___
+
+For PHP coders, we pager something with a certain query string. we call `setQueryString` (but via a array) to set this query string. And also we append the pager parameter to query string automatically (you can customize the name of pager parameter).
+
+```php
+...
+$pagi3->setQueryString(["search" => "123", "orderby" => "username"]);
+Pagination::$PAGE_PARAM_NAME = "page"; // the pager name in query string will be indexed by "page"
+```
 
 ### Alerts
 Initialize a Alert model:
@@ -441,46 +661,6 @@ $a = new Typography("a");
 $a->setInnerElements(array ("Inbox", $badge));
 ```
 
-### Breadcrumb
-To initialize a breadcrumb navigation bar is easy:
-
-```php
-$bc = new Breadcrumb();
-```
-
-Breadcrumb absolutely need crumbs... I mean, paths. set them by setItems:
-
-```php
-$bc->setItems (
-    array ("text" => "Home"), 
-    array ("text" => "Library"), 
-    array ("text" => "Data", "url" => "#")
-);
-```
-
-Xantico consider crumbs shall be with a URL. It will be "#" as default if you don't specifiy it.
-
-Here I prepare a trivial class for user to setup items of Breadcrumb: class Crumb. In above code we put arraies as breadcrumb items. But please image that sometimes we are really easy to mis-spell index names, or messed array hierarchy. That will make Xantico difficult to debug. use Crumb to setup items make things clear.
-
-```php
-$bc->setItems (
-    new Crumb("Home", "#"), 
-    new Crumb("Library"), 
-    new Crumb("Data")
-);
-```
-
-___Note: Many models have such "trivial class", like Nav model has Navlet, Table model has Cellet. They are all in the same purpose.___
-
-Now "Data" is the 3rd level of breadcrumb. If you are in this level, set it in active:
-
-```php
-$bc->setActiveIndex(2); // remember a index always starts at zero (0).
-```
-
-I made two easy methods to point where you are: stepForward() and stepBackward(). They will do minus or plus to activeIndex attr. Once you move your page, just use them to locate where you are.
-
-
 ### Carousel
 Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
 
@@ -506,75 +686,6 @@ Carousel model could be with indicators (small spots below) and Next/Previous co
 $caro->setWithIndicator(false);
 $caro->setWithControl(false);
 ```
-
-### Dropdown menu
-I have to say dropdown model is one most weird model of Xantico. It got two parts of it: button part and menu part. And it doesn't have an outer tag to include them all. That's due to as a button going to call dropdown menu, it has to be set many attributes on it. It seems that the button hard to be apart from the dropdown menu. so in this model, you can decide you could render only button, or menu, or both. 
-
-To initialize a Dropdown menu:
-
-```php
-$dpm = new Dropdown();
-```
-
-To give it items. again we use Droplet as the "trivial class":
-
-```php
-$dd->setItems(array (
-    array ("text" => "Action", "url" => "#"),
-    new Droplet("Another action", "#"), 
-    new Droplet("Something else here", "#"),
-    new Droplet("", "", false, true),
-    new Droplet("Nav header", "", true),
-    new Droplet("Seperated link", "#") 
-);
-```
-
-There is one Droplet set to be head, and another set to be seperator. check their appereances on browser. 
-
-With a dropup effect:
-
-```php
-$dd->setType("dropup");
-```
-
-Now if you want to use your own button. Remember that your button have to be instance of HtmlTag (your can give your own menu too): 
-
-```php
-$dd->setButton($yourBtn);
-```
-
-In final put your dropdown (w/ button and menu) into a div. This will give a "dropdown/up" class to it. You can safely assign your dropdown menu to any place, even a Navbar.
-
-```php
-$ddDiv->setInnerElements($dropdown);
-```
-
-### Form
-(Not finish yet. Wait for my good news.)
-
-### Icons
-Icons are another bright feature about Bootstrap. We initialize an Icon model with a name:
-
-```php
-$icon = new Icon("asterisk");
-```
-
-However the name must be valid. Bootstrap included Glphyicons font by default. check the icons here: [Glphyicons](https://getbootstrap.com/docs/3.3/components/#glyphicons).
-
-If you want to use another font icon set, you have to includes that font in your personal CSS like font-awesome (fa). Mostly a Bootstrap theme has it's own icon set. to change the icon set, you can do this way:
-
-```php
-$icon->setIconSet("glyphicon"); // model use this set in default, you don't need to call it if you are using Glyphicons.
-```
-
-To put a icon inside of button, it's barrier free:
-
-```php
-$btn->setInnerElement(["Save", new Icon("floppy-disk")]);
-```
-
-### Input
-(The same as Form model. Suppose they will be done together in coming verison.)
 
 ### Jumbotron
 (See the Start part.)
@@ -623,56 +734,6 @@ In Listle, we defined a head at the 3rd parameter so you can use inside a list g
 
 ```php
 new Listle("Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.", "#", "List group item heading", true);
-```
-
-### Navs
-Using a nav is like a dropdown menu, a list group or a navbar. Indeed side a navbar, we implement the menu by Nav model. to create a nav instance:
-
-```php
-$nav = new Nav();
-``` 
-
-It also has items, activeIndex and disabled attributes. Nav uses Navlet as the trivial calss. Because a Navbar model uses Nav model as it's list, so a Navbar uses Navlet as items also. To set a nav item is like this, the text parameter could be more then one Xantico model:
-
-```php
-$nav->setItems(array (
-    array ("text" => "Home", "url" => "#"),
-    new Navlet("About", "#"), // 要有 url 才有 anchor tag, 不然長像不對
-    new Navlet("Contact", "#"),
-    new Navlet ($innerDropdown) 
-);
-```
-
-Bootstrap provides two styles (many more) for navs:
-
-```php
-$nav1->setStyle("pills"); // pills and tabs to chosen.
-```
-
-### Navbars
-A navbar is usually that you put on top of page as fixed. and links you want navigate your visitors. However to use a navbar is much the same as nav something else. To create a Navbar:
-
-```php
-$navbar = new Navbar();
-```
-
-Besides lists, there is a header usually be used a brand of your site. Put it on by this way:
-
-```php
-$navbar->setHeader("Bootstrap theme");
-$navbar->setIsTop(true); // this is how you put it on top. 
-```
-
-Items and activeIndex attributes are also work for Navbar. Additionally there is a magic button for Navbar that once you resize your browser window into narrow width, that button will appear to replace overflowed navs. To activate this button:
-
-```php
-$navbar->setCollapseButton();
-```
-
-It will be set up automatically. And there are also foreground and background style setter for a Navbar:
-
-```php
-$navbar->setStyle("inverse"); // this shows a Navbar as dark style.
 ```
 
 ### Panels
