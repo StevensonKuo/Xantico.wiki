@@ -837,7 +837,7 @@ It's nothing big for creating a Well element. Even Xantico made this model, you 
 
 
 ### Video
-In the first version of Xantico, we decide to make this `<class>`**Video** model. This module is called "**Plyr**". You could have your video via `setSource` easily.
+In the first version of Xantico, we decide to make this `<class>`**Video** model. This module is called "**Plyr**", you could check it's official site [here](https://plyr.io/). You could have your video via `setSource` easily.
 
 ```php
 $video = new Video();
@@ -846,6 +846,14 @@ $video->setSource("http://video.touchforu.com/sv/7da05c-163ecbf7536/7da05c-163ec
 ->setWithControls(); // to show play, pause buttons and a progress bar.
 ```
 
-This is a goal to show how you put 3rd party plugin into Xantico. Once you know how you to generate tags part of a plugin, left you add script into `jQuery` attribute. They will be inserted into your HTML automatically just like jquery validation did (again you can check the script tag in bottom of HTML). It's much about what you have to do when expanding development of Xantico. I am going to make development documents in future if Xantico helps people. 
+This is a goal to show how you put 3rd party plugin into Xantico. Once you know how you to generate tags part of a plugin, left you add script into `jQuery` attribute. They will be inserted into your HTML automatically just like jquery validation did (again you can check the script tag in bottom of HTML). 
+
+```javascript
+<script>
+    const player = new Plyr('#typography545'); // #typography545 in your case.
+</script>
+```
+
+It's much about what you have to do when expanding development of Xantico. I am going to make development documents in future if Xantico helps people. 
 
  
