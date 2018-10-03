@@ -12,7 +12,7 @@ Please check demo pages here:
 This page is all the same with a demo page on Bootstrap official website. I write my php code below to show you how to achieve it. Also the worth part is to have a chance looking at html source code.
 
 ## What is Xantico
-This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building contents management system with PHP. 
+This name is owned by a Mayan fire god. Btw it looks cool so I decide use it to name my code, a project of auto. generating bootstrap html code by PHP object oriental programming. It's very helpful if you are working a lot on building content management system with PHP. 
 
 ## How to use Xantico
 1. Put all files under model/ folder into where your models live.
@@ -48,7 +48,7 @@ $btPalette->setCustomScriptsFiles('https://v3.bootcss.com/assets/js/docs.min.js'
 // Bootstrap tutorial page CSS.
 ```
 
-(There still one line for customizing Style Sheet contents. I am going to skip it.)
+(There still one line for customizing Style Sheet content. I am going to skip it.)
 
 Then you can start to put some color!
 
@@ -92,7 +92,7 @@ Once you followed the instructions to build a jumbotron on your web-page, you mi
 
 ## Class diagram
 Here I am not going to show the class diagram of Xantico, there are only few things you have to remember:
-* `<class>`**HtmlTag** is the root of every models. It can render all HTML tags with giving attributes and contents inside.
+* `<class>`**HtmlTag** is the root of every models. It can render all HTML tags with giving attributes and content inside.
 * `<class>`**Typography** extends `<class>`**HtmlTag**. It has most attributes of Bootstrap standards. like contextual colors (success, info, warning etc...).
 * All other models extends `<class>`**Typography**, and own they specified attributes and methods. like a `<class>`**Panel** model has its head and body attributes, tables have their cell data.
 
@@ -136,7 +136,7 @@ So you do not need to call too many setters after declare a class.
 I have write a clone method in `<class>`**HtmlTag**, in order to make sure all inner elements of a model would be cloned. but there are still some exceptions. The clone rule shall be:
 * Inner elements and items (ol, ul) will be cloned.
 * Once the inner element (or item) is an array, even elements in that array are instances of `<class>`**HtmlTag**, they will not be cloned and lost in the cloned model.
-* There are still many attributes hold objects, like headers, body contents else. they maybe not cloned. I will continue to work for these issue.
+* There are still many attributes hold objects, like headers, body content else. they maybe not cloned. I will continue to work for these issue.
 
 
 # Documents
@@ -554,7 +554,7 @@ Items and activeIndex attributes are also up. Additionally there is a magic butt
 $navbar->setCollapseButton();
 ```
 
-It's contents will be set up automatically. And there are also foreground and background style setter for a Navbar:
+It's content will be set up automatically. And there are also foreground and background style setter for a Navbar:
 
 ```php
 $navbar->setStyle("inverse"); // this shows a Navbar as dark style.
@@ -571,11 +571,11 @@ Breadcrumb absolutely need ... crumbs, I mean, paths. set them via `setItems`:
 
 ```php
 ...
-$bc->setItems (
+$bc->setItems ([
     array ("text" => "Home"), 
     array ("text" => "Library"), 
     array ("text" => "Data", "url" => "#")
-);
+]);
 ```
 
 Xantico consider crumbs shall be with a URL. It will be "#" as default if you don't specifiy it.
@@ -599,16 +599,16 @@ $page->setRecordsPerPage(10);
 $page->setTotalRecords(48); // once both attributes recordsPerPage and pages be set, pages will be in high priority.
 ```
 
-There is indicator mode for `<class>`**Pagination**. It will show a button for going backward and another for forward only.
+There is an indicator mode for `<class>`**Pagination** that will show a button for going backward and another for forward only.
 
 ```php
 $pagi2 = new Pagination();
 $pagi2->setPages(10)->setMode("pager"); // or aligned-pager
 ```
 
-___Note: It will still be a problem if your pages are over 100+ because a pagination will list all pages inside of it. There is no function to ​show something like ellipsis for it.___
+___Note: It will still be a problem if your pages are in a huge number because the pagination model will list all pages inside of it. There is no function to ​show something like ellipsis for it.___
 
-For PHP coders, we pager something with a certain query string. we call `setQueryString` (but via a array) to set this query string. And also we append the pager parameter to query string automatically (you can customize the name of pager parameter).
+For PHP coders, we pager something with a certain query string. we call `setQueryString` (but via an array) to set this query string. And also we append the pager parameter to query string automatically (you can customize the name of pager parameter).
 
 ```php
 ...
@@ -647,7 +647,7 @@ $a->setInnerElements(array ("Inbox", $badge));
 ### Jumbotron
 (See the tutorial part.)
 
-One thing I going to notice that text put inside of body contents will be explode by new line character (\n), then each new line will be enclosed by tag `<p>`. If you don't want Xantico to do this for you, you put models inside of it via `setInnerElements` by yourself.
+One thing I going to notice that text put inside of body content will be explode by new line character (\n), then each new line will be enclosed by tag `<p>`. If you don't want Xantico to do this for you, you put models inside of it via `setInnerElements` by yourself.
 
 ### Page Header
 Bootstrap version header tag. You can have some sub-text next to the headline.
@@ -658,7 +658,7 @@ $pageHeader->setSubText("Subtext for header");
 ```
 
 ### Thumbnails
-A thumbnail is one type of `<class>`**Image**. You can refer image models usage for thumbnail models. However a image model set with Caption, Xantico supposes to do some custom contents.
+A thumbnail is one type of `<class>`**Image**. You can refer image models usage for thumbnail models. However a image model set with Caption, Xantico supposes to do some custom content.
 
 ```php
 $tn2 = new Image();
@@ -669,7 +669,7 @@ $captionH3->setText("Thumbnail label");
 $captionText = new HtmlTag("p");
 $captionText->setText("Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id elit non mi porta gravida at eget metus. Nullam id dolor id nibh ultricies vehicula ut id elit.");
 $captionBtns = new HtmlTag("p");
-$tn2->setCaption(array($captionH3, $captionText)); // once caption be set, you can customize more contents.
+$tn2->setCaption(array($captionH3, $captionText)); // once caption be set, you can customize more content.
 ```
 
 ### Alerts
@@ -691,7 +691,7 @@ Give text:
 $alert->setText("You successfully read this important alert message.");
 ```
 
-Give more contents inside:
+Give more content inside:
 
 ```php
 $alert->setInnerElements(array (new Typography("strong", array ("text" => "Well done!")), "You successfully read this important alert message."));
@@ -704,72 +704,124 @@ $alert->withCloseButton();
 ```
 
 ### Progress Bars
-...
+Using `setNow` to set progress to a progress bar:
+
+```php
+$pb = new ProgressBar();
+$pb->setNow(60)->setText("60%");
+```
+
+___Note: While the progress is about close to zero, and you going to show a label on the bar, Xantico will fix the width of progress to match the text automatically.___
+
+While multiple progress is going to be set:
+
+```php
+$pb10 = new ProgressBar();
+$pb10->appendItems(array(
+    ["now" => 35, "context" => "success"],
+    ["now" => 20, "context" => "warning", "isStriped" => true],
+    ["now" => 10, "context" => "danger"]
+));
+```
+
 
 ### Media
+`<class>`**Media** model is like you are building blog. It has a image alongside text content. You have the image object via `setMediaObject` and textual part via `setBodyContents`.
+
+```php
+$media = new Media();
+$mediaObject = new Image("thumbnail");
+$mediaObject->setSource("holder.js")->setWidth(64)->setHeight(64);
+$media->setMediaObject($mediaObject);
+$media->appendBodyContents(array(
+    new Typography("h4", array("innerText" => "Media heading")),
+    "Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin commodo. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus. " 
+));
+```
+
+To Specify the media object vertical alignment, you set it on the media object, not on the media model itself.
+
+```php
+$media2 = new Media();
+$media2->setMediaObject($mediaObject->setVerticalAlign("top"));
 ...
+```
+
+To like to show many articles in a website, you could use `<class>`**MediaList** to manipulate a list of media.
+
+```php
+... 
+$mediaList = new MediaList();
+$mediaList->appendInnerElements([$media1, $media2, $media3]);
+```
 
 ### List Group
-There are two kind of list groups, one is with anchor tag and another is without. To build list group is easy as like dropdown menus or navis we will mention below.
+To build list group is easy as much like `<class>`**Nav** we mentioned.
 
-To create instance:
+To create an instance:
 
 ```php
 $listGroup = new ListGroup();
 ```
 
-And we insert class Listle as it's item:
+And this is how we insert it's item, there are two kinds of list group, one is with **anchor** tags and another is without. Once you give a url to a item, it rendered as anchor tag:
 
 ```php
 $listGroup->setItems(array (
-    new Listle("Cras justo odio"),
-    new Listle("Dapibus ac facilisis in"),
-    new Listle("Morbi leo risus"),
-    new Listle("Porta ac consectetur ac"),
-    new Listle("Vestibulum at eros") 
+    "Cras justo odio",
+    "Dapibus ac facilisis in",
+    "Morbi leo risus",
+    "Porta ac consectetur ac",
+    array("text" => "Vestibulum at eros", "url" => "/your/path/"
 ));
 ```
 
-Once you inserted items, you can modify them by this way:
+Much like `<class>`**Nav** or `<class>`**Dropdown**, you could set active and disabled etc... to a list group item:
 
 ```php
-$listGroup->getItem(0)->url = "#";
-$listGroup->getItem(0)->active = true;
-```
-
-In Listle, we defined a head at the 3rd parameter so you can use inside a list group quickly:
-
-```php
-new Listle("Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.", "#", "List group item heading", true);
+$lstGrp5 = new ListGroup();
+$lstGrp5->appendItems(array(
+    array("text" => "Cras justo odio", "url" => "#", "active" => false, "disabled" => true, "context" => "warning"),
+... 
 ```
 
 ### Panels
-A Panel is expected to be with header and body. It be called widget or iBox in some personal Bootstrap themes. It shows more features like a tool set in right corner, minimizable and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
+A Panel would be expected to be with **header**, **body** and **footer**. It be called widget or iBox in some personal Bootstrap themes. They show more features like a tool set in right corner, and be minimizable and draggable. Anyway standard Bootstrap Panel provides the basic look. To create a panel:
 
 ```php
 $panel = new Panel();
 $panel->setHeading("Panel title")
     ->setBodyContents("Panel content")
-    ->setColorSet("default");
+    ->setContext("default");
+```
+
+A panel permits you to combine other models between your body and footer. Insert them via setInnerElements. They will be showed after body part:
+
+```php
+$table = new Table();
+...
+$panel2 = new Panel();
+$panel2->setHeading("Panel heading")
+->setBodyContents("Some default panel content here.")
+->setInnerElements($table);
 ```
 
 
 ### Carousel
-Carousel model could help you to build a slide show on webpage. you need some picture urls and model do other things for  you:
+`<class>`**Carousel** models could help you to build a slide show on webpage. you need some picture urls and model do other things for you:
 
 ```php
 $caro = new Carousel();
 ```
+A careusel always needs a item be in active as the default slide:
 
 ```php
 $caro->setItems(array (
-    new Slidle("holder.js/1140x500/auto/#777:#555/text:First slide", "", true),
-    new Slidle("holder.js/1140x500/auto/#666:#444/text:Second slide", ""),
-    new Slidle("holder.js/1140x500/auto/#555:#333/text:Third slide", "")
+    ["text" => "holder.js/1140x500/auto/#777:#555/text:First slide", "url" => "", "active" => true],
+    ["text" => "holder.js/1140x500/auto/#666:#444/text:Second slide", "url" => ""],
+    ["text" => "holder.js/1140x500/auto/#555:#333/text:Third slide", "url" => ""]
 ));
 ```
-
-Notice that Slidle is that "trivial class" for Carousel, again you can replace them with associative arraies. 
 
 ___Note: holder.js is a javascript to render images by canvas. you shall replace them by the real path of your pictures.___
 
@@ -780,10 +832,20 @@ $caro->setWithIndicator(false);
 $caro->setWithControl(false);
 ```
 
+### Well
+It's nothing big for creating a Well element. Even Xantico made this model, you can just call a Typography model with "div:well" to implement it.
+
 
 ### Video:
-Basically it uses HTML 5 feature, exactly it isn't a Bootstrap model... 
+In the first version of Xantico, we decide to make this `<class>`**Video** model. This module is called "**Plyr**". You could have your video via `setSource` easily.
 
-### Well
-It's nothing big for creating a Well element. I even don't make this model. you can just call a Typography model with "div:well" to implement it.
+```php
+$video = new Video();
+$video->setSource("http://video.touchforu.com/sv/7da05c-163ecbf7536/7da05c-163ecbf7536.mp4")
+->setModuleType("plyr")
+->setWithControls(); // to show play, pause buttons and a progress bar.
+```
+
+This is a goal to show how you put 3rd party plugin into Xantico. Once you know how you to generate tags part of a plugin, left you add script into `jQuery` attribute. They will be inserted into your HTML automatically just like jquery validation did (again you can check the script tag in bottom of HTML). It's much about what you have to do when expanding development of Xantico. I am going to make development documents in future if Xantico helps people. 
+
  
