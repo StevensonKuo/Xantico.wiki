@@ -649,7 +649,7 @@ $a->setInnerElements(array ("Inbox", $badge));
 
 One thing I going to notice that text put inside of body content will be explode by new line character (\n), then each new line will be enclosed by tag `<p>`. If you don't want Xantico to do this for you, you put models inside of it via `setInnerElements` by yourself.
 
-### Page Header
+### Page header
 Bootstrap version header tag. You can have some sub-text next to the headline.
 
 ```php
@@ -703,7 +703,7 @@ To be with a close button on right-top corner:
 $alert->withCloseButton();
 ```
 
-### Progress Bars
+### Progress bars
 Using `setNow` to set progress to a progress bar:
 
 ```php
@@ -755,7 +755,7 @@ $mediaList = new MediaList();
 $mediaList->appendInnerElements([$media1, $media2, $media3]);
 ```
 
-### List Group
+### List group
 To build list group is easy as much like `<class>`**Nav** we mentioned.
 
 To create an instance:
@@ -836,7 +836,7 @@ $caro->setWithControl(false);
 It's nothing big for creating a Well element. Even Xantico made this model, you can just call a Typography model with "div:well" to implement it.
 
 
-### Video:
+### Video
 In the first version of Xantico, we decide to make this `<class>`**Video** model. This module is called "**Plyr**". You could have your video via `setSource` easily.
 
 ```php
