@@ -281,7 +281,7 @@ Checkboxes and selects have almost the same behaviors.
 If you need to put more then one input within a row, you have to use grid system inside of a form. That will be easy to accomplish by that you create a row model at first, then put your inputs inside it, with specify width, then put the row model into a form. Here is the example:
 
 ```php
-...
+// ...
 $inputCity = new Input ();
 $inputCity->setCaption("City")->setName("inputCity");
 $selectState = new Select();
@@ -337,12 +337,12 @@ One word more about the magic function: setFormAction. This will create a defaul
 About server side validation states, you shall use `setHasFeedback` and `setValidationState` to controll them. Those inputs will be decorated by Bootstrap common contextual color. A pity thing is that JQuery form validation doesn't supports those states. You might apply them by yourself.
 
 ```php
-...
+// ...
 $inputSuccess = new Input();
 $inputSuccess->setCaption("Input with success")
 ->setValidationState("success")->setName("inputSuccess1")
 ->setHelp("A block of help text that breaks onto a new line and may extend beyond one line.");
-...
+// ...
 ```
 
 ### Buttons
@@ -570,7 +570,7 @@ $bc = new Breadcrumb();
 Breadcrumb absolutely need ... crumbs, I mean, paths. set them via `setItems`:
 
 ```php
-...
+// ...
 $bc->setItems ([
     array ("text" => "Home"), 
     array ("text" => "Library"), 
@@ -611,7 +611,7 @@ ___Note: It will still be a problem if your pages are in a huge number because t
 For PHP coders, we pager something with a certain query string. we call `setQueryString` (but via an array) to set this query string. And also we append the pager parameter to query string automatically (you can customize the name of pager parameter).
 
 ```php
-...
+// ...
 $pagi3->setQueryString(["search" => "123", "orderby" => "username"]);
 Pagination::$PAGE_PARAM_NAME = "page"; // the pager name in query string will be indexed by "page"
 ```
@@ -639,7 +639,7 @@ $badge = new Badge("42");
 Usually we put badges inside of buttons, table cells or anchor tags. This is how you do:
 
 ```php
-...
+// ...
 $a = new Typography("a");
 $a->setInnerElements(array ("Inbox", $badge));
 ```
@@ -744,13 +744,13 @@ To Specify the media object vertical alignment, you set it on the media object, 
 ```php
 $media2 = new Media();
 $media2->setMediaObject($mediaObject->setVerticalAlign("top"));
-...
+// ...
 ```
 
 To like to show many articles in a website, you could use `<class>`**MediaList** to manipulate a list of media.
 
 ```php
-... 
+// ... 
 $mediaList = new MediaList();
 $mediaList->appendInnerElements([$media1, $media2, $media3]);
 ```
@@ -782,7 +782,7 @@ Much like `<class>`**Nav** or `<class>`**Dropdown**, you could set active and di
 $lstGrp5 = new ListGroup();
 $lstGrp5->appendItems(array(
     array("text" => "Cras justo odio", "url" => "#", "active" => false, "disabled" => true, "context" => "warning"),
-... 
+// ... 
 ```
 
 ### Panels
@@ -799,7 +799,7 @@ A panel permits you to combine other models between your body and footer. Insert
 
 ```php
 $table = new Table();
-...
+// ...
 $panel2 = new Panel();
 $panel2->setHeading("Panel heading")
 ->setBodyContents("Some default panel content here.")
@@ -849,9 +849,9 @@ $video->setSource("http://video.touchforu.com/sv/7da05c-163ecbf7536/7da05c-163ec
 This is a goal to show how you put 3rd party plugin into Xantico. Once you know how you to generate tags part of a plugin, left you add script into `jQuery` attribute. They will be inserted into your HTML automatically just like jquery validation did (again you can check the script tag in bottom of HTML). 
 
 ```javascript
-<script>
-    const player = new Plyr('#typography545'); // #typography545 in your case.
-</script>
+// ... 
+const player = new Plyr('#typography545'); // #typography545 in your case.
+// ...
 ```
 
 It's much about what you have to do when expanding development of Xantico. I am going to make development documents in future if Xantico helps people. 
